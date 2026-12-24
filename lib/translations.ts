@@ -17,7 +17,7 @@ export const translations = {
     // Hero
     hero: {
       headline: "Work out your cleaning price",
-      subheadline: "For service apartments, deep cleaning, and move-in and move-out cleaning, in New Cairo and on the North Coast.",
+      subheadline: "For service apartments, deep cleaning, moving in and moving out, in New Cairo and on the North Coast.",
       bookNow: "Book a visit",
       getFreeQuote: "Get the price",
       facts: ["10+ years of experience", "1,000+ clients", "Every day, 9 AM to 6 PM"],
