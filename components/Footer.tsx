@@ -10,6 +10,7 @@ const SOCIAL = [
   ['instagram', 'https://www.instagram.com/bob_homecare/', 'Instagram'],
   ['youtube', 'https://www.youtube.com/@BOBHomeCare', 'YouTube'],
   ['linkedin', 'https://www.linkedin.com/company/best-of-bedz/', 'LinkedIn'],
+  ['google', 'https://www.google.com/maps?cid=6494643952048438406', 'BOB Home Care on Google'],
 ] as const;
 
 export default function Footer() {

@@ -96,6 +96,7 @@ export default function RootLayout({
                 'https://www.facebook.com/BestofBedzHomeCare/',
                 'https://www.instagram.com/bob_homecare/',
                 'https://www.youtube.com/@BOBHomeCare',
+                'https://www.google.com/maps?cid=6494643952048438406',
                 'https://www.linkedin.com/company/best-of-bedz/',
               ],
               areaServed: ['New Cairo', 'North Coast'],
