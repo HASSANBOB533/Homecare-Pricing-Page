@@ -63,6 +63,26 @@ export default function PricingCalculator() {
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
+  const pieces = (
+    <ul className="pieces">
+      {PIECES.map((key) => {
+        const count = addOns.upholsteryItems[key] || 0;
+        const label = t.services.upholstery[key];
+        return (
+          <li key={key}>
+            <span>{label}</span>
+            <b>{money(UPHOLSTERY[key])} {t.common.egp}</b>
+            <span className="count">
+              <button type="button" disabled={!count} aria-label={`${language === 'ar' ? 'أقل' : 'Less'}: ${label}`} onClick={() => setPiece(key, count - 1)}>−</button>
+              <span aria-live="polite">{count}</span>
+              <button type="button" aria-label={`${language === 'ar' ? 'أكثر' : 'More'}: ${label}`} onClick={() => setPiece(key, count + 1)}>+</button>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
     <section id="pricing" className="tint">
       <div className="in">
@@ -137,27 +157,12 @@ export default function PricingCalculator() {
               </div>
             )}
 
-            {withPieces && (
-              <div className="field">
-                <span className="name">{c.upholsteryItems}</span>
-                <ul className="pieces">
-                  {PIECES.map((key) => {
-                    const count = addOns.upholsteryItems[key] || 0;
-                    const label = t.services.upholstery[key];
-                    return (
-                      <li key={key}>
-                        <span>{label}</span>
-                        <b>{money(UPHOLSTERY[key])} {t.common.egp}</b>
-                        <span className="count">
-                          <button type="button" disabled={!count} aria-label={`${language === 'ar' ? 'أقل' : 'Less'}: ${label}`} onClick={() => setPiece(key, count - 1)}>−</button>
-                          <span aria-live="polite">{count}</span>
-                          <button type="button" aria-label={`${language === 'ar' ? 'أكثر' : 'More'}: ${label}`} onClick={() => setPiece(key, count + 1)}>+</button>
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+            {isSofas && <div className="field"><span className="name">{c.upholsteryItems}</span>{pieces}</div>}
+            {withPieces && !isSofas && (
+              <details className="field extra" key={serviceType}>
+                <summary>{c.upholsteryItems}</summary>
+                {pieces}
+              </details>
             )}
           </div>
 
