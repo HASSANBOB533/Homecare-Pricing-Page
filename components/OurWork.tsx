@@ -21,7 +21,7 @@ export default function OurWork() {
             <figure key={pair.after}>
               <div className="duo">
                 <div><Image src={`/images/work/${pair.before}.webp`} alt={`${pair.title}: ${w.before}`} fill sizes="(min-width: 760px) 240px, 34vw" /><span>{w.before}</span></div>
-                <div><Image src={`/images/work/${pair.after}.webp`} alt={`${pair.title}: ${w.after}`} fill sizes="(min-width: 760px) 360px, 50vw" /><span className="done">{w.after}</span></div>
+                <div><Image src={`/images/work/${pair.after}.webp`} alt={`${pair.title}: ${w.after}`} fill sizes="(min-width: 760px) 360px, 45vw" /><span className="done">{w.after}</span></div>
               </div>
               <figcaption>{pair.title}</figcaption>
             </figure>

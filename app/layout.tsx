@@ -33,8 +33,6 @@ export default function RootLayout({
         <meta name="theme-color" content="#009A56" />
         <meta name="msapplication-TileColor" content="#009A56" />
         
-        {/* The fonts themselves are named in site.css */}
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 
         {/* Google Analytics */}
         {GA_ID && (

@@ -49,6 +49,9 @@ export default async function Home({ searchParams }: Props) {
       <link rel="canonical" href={asked === 'ar' ? `${SITE}?lang=ar` : SITE} />
       <link rel="alternate" hrefLang="ar" href={`${SITE}?lang=ar`} />
       <link rel="alternate" hrefLang="en" href={SITE} />
+      {/* Same font files as site.css, asked for straight away */}
+      <link rel="preload" as="font" type="font/woff2" crossOrigin="" href="https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2" />
+      {asked === 'ar' && <link rel="preload" as="font" type="font/woff2" crossOrigin="" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA5E64BdCIg.woff2" />}
       {/* Sets the direction before anything is drawn, so Arabic never jumps */}
       {asked === 'ar' && <script dangerouslySetInnerHTML={{ __html: "document.documentElement.lang='ar';document.documentElement.dir='rtl'" }} />}
       <Header />
