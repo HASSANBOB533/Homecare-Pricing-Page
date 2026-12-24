@@ -1,5 +1,5 @@
 /* Only what the price page needs on top of site.css (site.css is copied from the website by its build) */
-.hero .new{margin-top:8px;font-size:16px}.hero .new a{color:#fff;font-weight:700;margin-inline:4px 10px}
+.hero .new{margin-top:8px;font-size:16px}.hero .new a{display:inline-block;text-decoration:underline;text-underline-offset:4px;color:#fff;font-weight:700;margin-inline:4px 10px}
 .top button.lang{background:none;border-width:0 0 2px;color:#fff;font-weight:650}
 .foot .close .btn{color:var(--ink)}
 
