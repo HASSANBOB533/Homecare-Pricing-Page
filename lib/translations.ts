@@ -1,4 +1,4 @@
-import { APARTMENTS, KITCHEN_DEEP_CLEAN, MINIMUM_SQM, PER_SQM, SERVICE_AREAS, UPHOLSTERY_MINIMUM, minimumFor, money } from './pricing';
+import { APARTMENTS, KITCHEN_DEEP_CLEAN, MINIMUM_SQM, PER_SQM, SERVICE_AREAS, UPHOLSTERY_MINIMUM, minimumFor, money, LINEN_DEPOSIT, LATE_EXTRA } from './pricing';
 
 const gardenFrom = money(APARTMENTS[0].garden[0]);
 const gardenTo = money(APARTMENTS[APARTMENTS.length - 1].garden[1]);
@@ -59,6 +59,18 @@ export const translations = {
         upholsteryAddons: "Upholstery Add-ons",
         studio: "Studio/1BR"
       },
+      linenRental: {
+        title: "Linen Rental",
+        subtitle: "Clean hotel linen for every guest, without buying your own",
+        perChange: "Each change",
+        perMonth: "Or per month",
+        onTop: "This price is added to the laundry price.",
+        onRequest: "On request",
+        includes: "Sheets, duvet covers, pillowcases, towels and bath mats. Normal wear, stains and tears are covered.",
+        notIncluded: "Pillows, duvets and mattress toppers are not included.",
+        depositTitle: `Refundable deposit: ${money(LINEN_DEPOSIT)} EGP`,
+        deposit: "Paid once for each contract year. We only deduct lost pieces and damage beyond normal use, at cost, and return the rest at the end."
+      },
       deepCleaning: {
         title: "Deep Cleaning",
         subtitle: "Comprehensive cleaning with steam sanitization",
@@ -109,6 +121,7 @@ export const translations = {
       squareMeters: "square meters",
       addOns: "Add-ons",
       laundry: "Laundry Service",
+      linenRental: "Linen rental",
       gardenSize: "Garden/Terrace Size (m²)",
       kitchenDeep: "Kitchen Deep Clean",
       kitchenToolsOven: "Kitchen Tools/Oven Deep Clean",
@@ -164,6 +177,10 @@ export const translations = {
       emergency: {
         title: "Same-Day Emergency",
         description: "+25% premium for immediate service"
+      },
+      late: {
+        title: "After 6 PM",
+        description: `We can stay later by agreement, for ${LATE_EXTRA}% extra`
       }
     },
     
@@ -278,7 +295,7 @@ export const translations = {
       phone: "Phone/WhatsApp",
       email: "Email",
       location: "Business Plus Complex, New Cairo, Egypt",
-      hours: "Hours: 9:00 AM - 9:00 PM, 7 days",
+      hours: `Hours: 9:00 AM - 6:00 PM, 7 days. Later by agreement, +${LATE_EXTRA}%`,
       followUs: "Follow Us",
       paymentMethods: "Payment Methods",
       copyright: "© 2024 Best of Bedz Home Care. All rights reserved."
@@ -350,6 +367,18 @@ export const translations = {
         upholsteryAddons: "إضافة تنظيف الكنب والمراتب",
         studio: "استوديو/غرفة واحدة"
       },
+      linenRental: {
+        title: "تأجير المفروشات والفوط",
+        subtitle: "مفروشات فندقية نظيفة لكل ضيف بدون أن تشتريها",
+        perChange: "كل تغيير",
+        perMonth: "أو في الشهر",
+        onTop: "هذا السعر يضاف إلى سعر الغسيل.",
+        onRequest: "عند الطلب",
+        includes: "ملايات وأغطية ألحفة وأكياس مخدات وفوط ودواسات حمام. السعر يغطي الاستهلاك العادي والبقع والتمزق.",
+        notIncluded: "لا تشمل المخدات والألحفة ومراتب التوبر.",
+        depositTitle: `تأمين مسترد: ${money(LINEN_DEPOSIT)} جنيه`,
+        deposit: "يُدفع مرة واحدة لكل سنة تعاقد. نخصم منه فقط القطع المفقودة والتلف غير العادي بسعر التكلفة، ونرد الباقي في النهاية."
+      },
       deepCleaning: {
         title: "التنظيف العميق",
         subtitle: "تنظيف شامل مع التعقيم بالبخار",
@@ -400,6 +429,7 @@ export const translations = {
       squareMeters: "متر مربع",
       addOns: "الإضافات",
       laundry: "خدمة الغسيل",
+      linenRental: "تأجير المفروشات والفوط",
       gardenSize: "حجم الحديقة/الشرفة (م²)",
       kitchenDeep: "تنظيف عميق للمطبخ",
       kitchenToolsOven: "تنظيف عميق لأدوات المطبخ والفرن",
@@ -455,6 +485,10 @@ export const translations = {
       emergency: {
         title: "خدمة طوارئ في نفس اليوم",
         description: "+25٪ رسوم إضافية للخدمة الفورية"
+      },
+      late: {
+        title: "بعد الساعة 6 مساءً",
+        description: `يمكن أن نستمر بعد السادسة بالاتفاق بزيادة ${LATE_EXTRA}٪`
       }
     },
     
@@ -569,7 +603,7 @@ export const translations = {
       phone: "هاتف/واتساب",
       email: "البريد الإلكتروني",
       location: "بيزنس بلس كومبليكس، القاهرة الجديدة، مصر",
-      hours: "ساعات العمل: 9:00 صباحًا - 9:00 مساءً، 7 أيام",
+      hours: `ساعات العمل: 9:00 صباحًا - 6:00 مساءً، 7 أيام. بعد ذلك بالاتفاق بزيادة ${LATE_EXTRA}٪`,
       followUs: "تابعنا",
       paymentMethods: "طرق الدفع",
       copyright: "© 2024 بست أوف بدز للعناية بالمنزل. جميع الحقوق محفوظة."

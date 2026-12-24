@@ -60,7 +60,7 @@ export default function Hero() {
               { label: '10+ Years', sublabel: 'Experience' },
               { label: '1000+', sublabel: 'Happy Clients' },
               { label: '100%', sublabel: 'Satisfaction' },
-              { label: '24/7', sublabel: 'Support' },
+              { label: '7 Days', sublabel: '9 AM to 6 PM' },
             ].map((badge, index) => (
               <div key={index} className="bg-white/10 backdrop-blur-sm rounded-lg p-3 md:p-4">
                 <div className="flex items-center justify-center mb-2">

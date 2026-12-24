@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { APARTMENTS, UPHOLSTERY, UPHOLSTERY_MINIMUM, calculatePrice } from '@/lib/pricing';
+import { APARTMENTS, UPHOLSTERY, UPHOLSTERY_MINIMUM, calculatePrice, money } from '@/lib/pricing';
 import { FaWhatsapp, FaCalculator } from 'react-icons/fa';
 import { trackQuoteRequest } from '@/lib/analytics';
 
@@ -13,6 +13,7 @@ export default function PricingCalculator() {
   const [bedroomSelection, setBedroomSelection] = useState('studio-1br');
   const [addOns, setAddOns] = useState({
     laundry: false,
+    linenRental: false,
     gardenSize: 0,
     kitchenDeep: false,
     upholsteryItems: {} as { [key: string]: number },
@@ -38,7 +39,8 @@ export default function PricingCalculator() {
     { key: 'largeMattress', label: 'Large Mattress (180x200)', price: UPHOLSTERY.largeMattress },
   ];
 
-  const bedrooms = APARTMENTS.find((a) => a.key === bedroomSelection)?.bedroomCount || 1;
+  const apartment = APARTMENTS.find((a) => a.key === bedroomSelection) || APARTMENTS[0];
+  const bedrooms = apartment.bedroomCount;
   const estimatedPrice = calculatePrice(serviceType, serviceType === 'serviceApartments' ? bedrooms : size, addOns);
 
   const handleGetQuote = () => {
@@ -49,6 +51,7 @@ export default function PricingCalculator() {
     if (serviceType === 'serviceApartments') {
       const selectedBedroom = APARTMENTS.find(opt => opt.key === bedroomSelection);
       propertyInfo = `Property: ${language === 'ar' ? selectedBedroom?.labelAr : selectedBedroom?.label}`;
+      if (addOns.laundry) propertyInfo += addOns.linenRental && apartment.rental ? ', with laundry and linen rental' : ', with laundry';
     } else if (serviceType !== 'upholstery') {
       propertyInfo = `Property size: ${size} ${serviceOptions.find(s => s.value === serviceType)?.unit}`;
     }
@@ -94,7 +97,7 @@ export default function PricingCalculator() {
                   setServiceType(e.target.value);
                   setSize(0);
                   setBedroomSelection('studio-1br');
-                  setAddOns({ laundry: false, gardenSize: 0, kitchenDeep: false, upholsteryItems: {} });
+                  setAddOns({ laundry: false, linenRental: false, gardenSize: 0, kitchenDeep: false, upholsteryItems: {} });
                 }}
                 className="w-full px-4 py-3 md:py-4 min-h-[48px] text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-green focus:border-transparent"
               >
@@ -155,10 +158,24 @@ export default function PricingCalculator() {
                       <input
                         type="checkbox"
                         checked={addOns.laundry}
-                        onChange={(e) => setAddOns({ ...addOns, laundry: e.target.checked })}
+                        onChange={(e) => setAddOns({ ...addOns, laundry: e.target.checked, linenRental: e.target.checked && addOns.linenRental })}
                         className="w-5 h-5 text-primary-green border-gray-300 rounded focus:ring-primary-green"
                       />
                       <span className="text-gray-700">{t.calculator.laundry}</span>
+                    </label>
+                  )}
+
+                  {showAddOns().laundry && addOns.laundry && apartment.rental > 0 && (
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={addOns.linenRental}
+                        onChange={(e) => setAddOns({ ...addOns, linenRental: e.target.checked })}
+                        className="w-5 h-5 text-primary-green border-gray-300 rounded focus:ring-primary-green"
+                      />
+                      <span className="text-gray-700">
+                        {t.calculator.linenRental} (+{money(apartment.rental)} {t.common.egp})
+                      </span>
                     </label>
                   )}
                   

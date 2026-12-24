@@ -158,7 +158,7 @@ export default function RootLayout({
                   'Sunday',
                 ],
                 opens: '09:00',
-                closes: '21:00',
+                closes: '18:00',
               },
               priceRange: '$$',
               sameAs: [

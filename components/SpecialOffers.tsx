@@ -1,7 +1,7 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
-import { FaBriefcase, FaGift, FaBolt } from 'react-icons/fa';
+import { FaBriefcase, FaGift, FaBolt, FaClock } from 'react-icons/fa';
 
 export default function SpecialOffers() {
   const { t } = useLanguage();
@@ -25,6 +25,12 @@ export default function SpecialOffers() {
       description: t.offers.emergency.description,
       color: 'from-gold-yellow to-bright-green',
     },
+    {
+      icon: <FaClock />,
+      title: t.offers.late.title,
+      description: t.offers.late.description,
+      color: 'from-royal-blue to-bright-green',
+    },
   ];
 
   return (
@@ -34,7 +40,7 @@ export default function SpecialOffers() {
           {t.offers.title}
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {offers.map((offer, index) => (
             <div
               key={index}

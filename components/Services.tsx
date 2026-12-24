@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { APARTMENTS, UPHOLSTERY, catalogUrl } from '@/lib/pricing';
+import { APARTMENTS, UPHOLSTERY, catalogUrl, money } from '@/lib/pricing';
 
 export default function Services() {
   const { t, language } = useLanguage();
@@ -45,6 +45,47 @@ export default function Services() {
             <div className="bg-gray-50 rounded-lg p-4">
               <p className="font-medium text-gray-700">{t.services.serviceApartments.upholsteryAddons}</p>
               <p className="text-sm text-gray-600 mt-1">Chairs: 250-350 EGP • Sofas: 400-1,200 EGP • Mattresses: 400-600 EGP</p>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'linen-rental',
+      title: t.services.linenRental.title,
+      subtitle: t.services.linenRental.subtitle,
+      content: (
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="bg-primary-green text-white">
+                <th className="px-4 py-3 text-left">{t.services.serviceApartments.bedrooms}</th>
+                <th className="px-4 py-3 text-right">{t.services.linenRental.perChange}</th>
+                <th className="px-4 py-3 text-right">{t.services.linenRental.perMonth}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {APARTMENTS.map((row, index) => (
+                <tr key={row.key} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
+                  <td className="px-4 py-3 font-medium">{language === 'ar' ? row.labelAr : row.label}</td>
+                  {[row.rental, row.rentalMonth].map((price, i) => (
+                    <td key={i} className="px-4 py-3 text-right">
+                      {price ? `${money(price)} ${t.common.egp}` : t.services.linenRental.onRequest}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="mt-6 space-y-4">
+            <div className="bg-gray-50 rounded-lg p-4">
+              <p className="font-bold text-gray-800">{t.services.linenRental.onTop}</p>
+              <p className="text-gray-700 mt-1">{t.services.linenRental.includes}</p>
+              <p className="text-gray-600 mt-1">{t.services.linenRental.notIncluded}</p>
+            </div>
+            <div className="bg-gray-50 rounded-lg p-4">
+              <h4 className="text-xl text-primary-green font-bold mb-1">{t.services.linenRental.depositTitle}</h4>
+              <p className="text-gray-700">{t.services.linenRental.deposit}</p>
             </div>
           </div>
         </div>
