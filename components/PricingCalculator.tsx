@@ -39,7 +39,7 @@ export default function PricingCalculator() {
   const apartmentName = language === 'ar' ? apartment.labelAr : apartment.label;
   const estimatedPrice = calculatePrice(serviceType, isApartment ? apartment.bedroomCount : size, addOns);
   const smallest = (isSofas && estimatedPrice === UPHOLSTERY_MINIMUM) || (byMeter && size <= MINIMUM_SQM);
-  const plus = (n: number) => <b dir="ltr">+{money(n)}</b>;
+  const plus = (n: number) => <b><bdi dir="ltr">+{money(n)}</bdi></b>;
 
   const setPiece = (key: string, count: number) => {
     const items = { ...addOns.upholsteryItems };
