@@ -16,6 +16,7 @@ export const translations = {
       questions: "Questions",
       shop: "Our shop",
       login: "Log in",
+      loginShort: "Log in",
       contact: "Contact",
       bookNow: "Book a visit"
     },
@@ -213,7 +214,8 @@ export const translations = {
       clean: "كيف ننظف",
       questions: "أسئلة شائعة",
       shop: "متجرنا",
-      login: "دخول",
+      login: "تسجيل الدخول",
+      loginShort: "حسابي",
       contact: "تواصل معنا",
       bookNow: "احجز الآن"
     },

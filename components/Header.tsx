@@ -30,7 +30,7 @@ export default function Header() {
           {links.map((link) => <a key={link.href} href={link.href} className={link.kind}>{link.kind === 'shop' && <Icon name="bag" />}{link.label}</a>)}
         </nav>
         <LanguageToggle />
-        <a className="login" href={`${site}log-in.html`}><Icon name="user" /><span>{t.nav.login}</span></a>
+        <a className="login" href={`${site}log-in.html`}><Icon name="user" />{t.nav.loginShort === t.nav.login ? <span>{t.nav.login}</span> : <><span className="long">{t.nav.login}</span><span className="short">{t.nav.loginShort}</span></>}</a>
         <a className="btn small" href={bookUrl(language)}>{t.nav.bookNow}</a>
         <button
           type="button"
