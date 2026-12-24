@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { serviceApartmentPricing, periodicalPricing, periodicalDiscounts } from '@/lib/pricing';
+import { APARTMENTS, UPHOLSTERY } from '@/lib/pricing';
 
 export default function Services() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [activeTab, setActiveTab] = useState(0);
 
   const services = [
@@ -24,10 +24,10 @@ export default function Services() {
               </tr>
             </thead>
             <tbody>
-              {serviceApartmentPricing.map((row, index) => (
+              {APARTMENTS.map((row, index) => (
                 <tr key={index} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                  <td className="px-4 py-3 font-medium">{row.bedrooms}</td>
-                  <td className="px-4 py-3 text-right">{row.basePrice.toLocaleString()} {t.common.egp}</td>
+                  <td className="px-4 py-3 font-medium">{language === 'ar' ? row.labelAr : row.label}</td>
+                  <td className="px-4 py-3 text-right">{row.price.toLocaleString()} {t.common.egp}</td>
                   <td className="px-4 py-3 text-right">+{row.laundry.toLocaleString()} {t.common.egp}</td>
                 </tr>
               ))}
@@ -40,7 +40,7 @@ export default function Services() {
             </div>
             <div className="bg-gray-50 rounded-lg p-4">
               <h4 className="font-bold text-lg mb-2">{t.services.serviceApartments.garden}</h4>
-              <p className="text-xl text-primary-green font-bold">{t.services.serviceApartments.gardenPerSqm}</p>
+              <p className="text-xl text-primary-green font-bold">{t.services.serviceApartments.gardenPrice}</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-4">
               <p className="font-medium text-gray-700">{t.services.serviceApartments.upholsteryAddons}</p>
@@ -61,14 +61,10 @@ export default function Services() {
             <div className="text-xl">{t.services.deepCleaning.minimum}</div>
             <div className="mt-4 text-lg opacity-90">{t.services.deepCleaning.includesSteam}</div>
           </div>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div>
             <div className="bg-gray-50 rounded-xl p-6">
               <h4 className="font-bold text-xl mb-2">{t.services.deepCleaning.kitchenAddon}</h4>
               <p className="text-2xl text-primary-green font-bold">{t.services.deepCleaning.kitchenPrice}</p>
-            </div>
-            <div className="bg-gray-50 rounded-xl p-6">
-              <h4 className="font-bold text-xl mb-2">{t.services.deepCleaning.garden}</h4>
-              <p className="text-2xl text-primary-green font-bold">{t.services.deepCleaning.gardenPerSqm}</p>
             </div>
           </div>
           <div className="bg-gray-50 rounded-lg p-4">
@@ -103,59 +99,6 @@ export default function Services() {
       ),
     },
     {
-      id: 'periodical',
-      title: t.services.periodical.title,
-      subtitle: t.services.periodical.subtitle,
-      content: (
-        <div className="space-y-6">
-          <div>
-            <h4 className="font-bold text-xl mb-4">{t.services.periodical.perVisit}</h4>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {periodicalPricing.map((item, index) => (
-                <div key={index} className="bg-gray-50 rounded-lg p-4 text-center">
-                  <div className="font-medium text-gray-700 mb-2">{item.bedrooms}</div>
-                  <div className="text-2xl font-bold text-primary-green">
-                    {item.pricePerVisit.toLocaleString()} {t.common.egp}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="bg-gradient-to-r from-gold-yellow to-bright-green rounded-xl p-6">
-            <h4 className="font-bold text-xl mb-4 text-gray-800">{t.services.periodical.packageDiscounts}</h4>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white rounded-lg p-3 text-center">
-                <div className="text-sm text-gray-600">{t.services.periodical.visits4}</div>
-              </div>
-              <div className="bg-white rounded-lg p-3 text-center">
-                <div className="text-sm text-gray-600">{t.services.periodical.visits8}</div>
-              </div>
-              <div className="bg-white rounded-lg p-3 text-center">
-                <div className="text-sm text-gray-600">{t.services.periodical.visits12}</div>
-              </div>
-              <div className="bg-white rounded-lg p-3 text-center">
-                <div className="text-sm text-gray-600">{t.services.periodical.visits24}</div>
-              </div>
-            </div>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-gray-50 rounded-lg p-4">
-              <h4 className="font-bold text-lg mb-2">{t.services.periodical.kitchenAddon}</h4>
-              <p className="text-xl text-primary-green font-bold">{t.services.periodical.kitchenPrice}</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-4">
-              <h4 className="font-bold text-lg mb-2">{t.services.periodical.garden}</h4>
-              <p className="text-xl text-primary-green font-bold">{t.services.periodical.gardenPerSqm}</p>
-            </div>
-          </div>
-          <div className="bg-gray-50 rounded-lg p-4">
-            <p className="font-medium text-gray-700">{t.services.periodical.upholsteryAddons}</p>
-            <p className="text-sm text-gray-600 mt-1">Chairs: 250-350 EGP • Sofas: 400-1,200 EGP • Mattresses: 400-600 EGP</p>
-          </div>
-        </div>
-      ),
-    },
-    {
       id: 'upholstery',
       title: t.services.upholstery.title,
       subtitle: t.services.upholstery.subtitle,
@@ -171,11 +114,11 @@ export default function Services() {
               <div className="grid sm:grid-cols-2 gap-3">
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.armchair}</p>
-                  <p className="text-lg font-bold text-primary-green">250 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.armchair.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.singleSeat}</p>
-                  <p className="text-lg font-bold text-primary-green">350 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.singleSeat.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
               </div>
             </div>
@@ -184,23 +127,23 @@ export default function Services() {
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.twoSeater}</p>
-                  <p className="text-lg font-bold text-primary-green">400 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.twoSeater.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.threeSeater}</p>
-                  <p className="text-lg font-bold text-primary-green">600 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.threeSeater.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.fourSeater}</p>
-                  <p className="text-lg font-bold text-primary-green">800 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.fourSeater.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.lShape}</p>
-                  <p className="text-lg font-bold text-primary-green">1,000 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.lShape.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.sectional}</p>
-                  <p className="text-lg font-bold text-primary-green">1,200 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.sectional.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
               </div>
             </div>
@@ -209,11 +152,11 @@ export default function Services() {
               <div className="grid sm:grid-cols-2 gap-3">
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.smallMattress}</p>
-                  <p className="text-lg font-bold text-primary-green">400 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.smallMattress.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3">
                   <p className="text-sm text-gray-600">{t.services.upholstery.largeMattress}</p>
-                  <p className="text-lg font-bold text-primary-green">600 {t.common.egp}</p>
+                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.largeMattress.toLocaleString('en-US')} {t.common.egp}</p>
                 </div>
               </div>
             </div>

@@ -2,11 +2,12 @@
 
 import { useState, FormEvent } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { SERVICE_AREAS } from '@/lib/pricing';
 import { FaWhatsapp } from 'react-icons/fa';
 import { trackBookingClick } from '@/lib/analytics';
 
 export default function BookingForm() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -22,29 +23,10 @@ export default function BookingForm() {
     t.services.serviceApartments.title,
     t.services.deepCleaning.title,
     t.services.moveInOut.title,
-    t.services.periodical.title,
     t.services.upholstery.title,
   ];
 
-  const areas = [
-    'New Cairo',
-    'Maadi',
-    'Zamalek',
-    'Heliopolis',
-    'Sheikh Zayed',
-    '6th of October',
-    'Nasr City',
-    'Rehab City',
-    'Katameya',
-    'Shorouk',
-    'New Alamein',
-    'Sidi Abdelrahman',
-    'Hacienda Bay',
-    'Marassi',
-    'Almaza Bay',
-    'Telal',
-    'Fouka Bay',
-  ];
+  const areas = SERVICE_AREAS.map((a) => (language === 'ar' ? a.ar : a.en));
 
   const sanitizeInput = (input: string): string => {
     return input.replace(/[<>]/g, '').trim();

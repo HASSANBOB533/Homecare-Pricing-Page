@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { calculatePrice, bedroomOptions, calculateBedroomPrice, calculateLaundryPrice } from '@/lib/pricing';
+import { APARTMENTS, UPHOLSTERY, UPHOLSTERY_MINIMUM, calculatePrice } from '@/lib/pricing';
 import { FaWhatsapp, FaCalculator } from 'react-icons/fa';
 import { trackQuoteRequest } from '@/lib/analytics';
 
@@ -23,69 +23,31 @@ export default function PricingCalculator() {
     { value: 'deepCleaning', label: t.services.deepCleaning.title, unit: t.calculator.squareMeters },
     { value: 'moveInOut', label: t.services.moveInOut.title + ' - ' + t.services.moveInOut.normal, unit: t.calculator.squareMeters },
     { value: 'moveInOutHeavy', label: t.services.moveInOut.title + ' - ' + t.services.moveInOut.heavy, unit: t.calculator.squareMeters },
-    { value: 'periodical', label: t.services.periodical.title, unit: t.calculator.bedrooms },
     { value: 'upholstery', label: t.services.upholstery.title, unit: '' },
   ];
 
   const upholsteryItemsList = [
-    { key: 'armchair', label: 'Armchair', price: 250 },
-    { key: 'singleSeat', label: 'Single Seat Sofa', price: 350 },
-    { key: 'twoSeater', label: '2-Seater Sofa', price: 400 },
-    { key: 'threeSeater', label: '3-Seater Sofa', price: 600 },
-    { key: 'fourSeater', label: '4-Seater Sofa', price: 800 },
-    { key: 'lShape', label: 'L-Shape Sofa', price: 1000 },
-    { key: 'sectional', label: 'Sectional Sofa', price: 1200 },
-    { key: 'smallMattress', label: 'Small Mattress (120x200)', price: 400 },
-    { key: 'largeMattress', label: 'Large Mattress (180x200)', price: 600 },
+    { key: 'armchair', label: 'Armchair', price: UPHOLSTERY.armchair },
+    { key: 'singleSeat', label: 'Single Seat Sofa', price: UPHOLSTERY.singleSeat },
+    { key: 'twoSeater', label: '2-Seater Sofa', price: UPHOLSTERY.twoSeater },
+    { key: 'threeSeater', label: '3-Seater Sofa', price: UPHOLSTERY.threeSeater },
+    { key: 'fourSeater', label: '4-Seater Sofa', price: UPHOLSTERY.fourSeater },
+    { key: 'lShape', label: 'L-Shape Sofa', price: UPHOLSTERY.lShape },
+    { key: 'sectional', label: 'Sectional Sofa', price: UPHOLSTERY.sectional },
+    { key: 'smallMattress', label: 'Small Mattress (120x200)', price: UPHOLSTERY.smallMattress },
+    { key: 'largeMattress', label: 'Large Mattress (180x200)', price: UPHOLSTERY.largeMattress },
   ];
 
-  // Calculate price based on service type
-  const calculateEstimatedPrice = () => {
-    if (serviceType === 'serviceApartments' || serviceType === 'periodical') {
-      const selectedBedroom = bedroomOptions.find(opt => opt.key === bedroomSelection);
-      const bedroomCount = selectedBedroom?.bedroomCount || 1;
-      
-      let price = calculateBedroomPrice(bedroomCount, serviceType);
-      
-      // Add laundry for service apartments
-      if (serviceType === 'serviceApartments' && addOns.laundry) {
-        price += calculateLaundryPrice(bedroomCount);
-      }
-      
-      // Add kitchen deep clean for periodical
-      if (serviceType === 'periodical' && addOns.kitchenDeep) {
-        price += 250;
-      }
-      
-      // Add garden
-      if (addOns.gardenSize) {
-        const gardenRate = serviceType === 'serviceApartments' ? 5 : 3;
-        price += addOns.gardenSize * gardenRate;
-      }
-      
-      // Add upholstery
-      if (addOns.upholsteryItems) {
-        Object.entries(addOns.upholsteryItems).forEach(([item, count]) => {
-          const itemPrice = upholsteryItemsList.find(i => i.key === item)?.price || 0;
-          price += itemPrice * count;
-        });
-      }
-      
-      return price;
-    } else {
-      return calculatePrice(serviceType, size, addOns);
-    }
-  };
-
-  const estimatedPrice = calculateEstimatedPrice();
+  const bedrooms = APARTMENTS.find((a) => a.key === bedroomSelection)?.bedroomCount || 1;
+  const estimatedPrice = calculatePrice(serviceType, serviceType === 'serviceApartments' ? bedrooms : size, addOns);
 
   const handleGetQuote = () => {
     trackQuoteRequest(serviceType, estimatedPrice);
     const service = serviceOptions.find(s => s.value === serviceType)?.label || '';
     
     let propertyInfo = '';
-    if (serviceType === 'serviceApartments' || serviceType === 'periodical') {
-      const selectedBedroom = bedroomOptions.find(opt => opt.key === bedroomSelection);
+    if (serviceType === 'serviceApartments') {
+      const selectedBedroom = APARTMENTS.find(opt => opt.key === bedroomSelection);
       propertyInfo = `Property: ${language === 'ar' ? selectedBedroom?.labelAr : selectedBedroom?.label}`;
     } else if (serviceType !== 'upholstery') {
       propertyInfo = `Property size: ${size} ${serviceOptions.find(s => s.value === serviceType)?.unit}`;
@@ -101,10 +63,7 @@ export default function PricingCalculator() {
       return { laundry: true, garden: true, upholstery: true };
     }
     if (serviceType === 'deepCleaning') {
-      return { kitchenDeep: true, garden: true, upholstery: true };
-    }
-    if (serviceType === 'periodical') {
-      return { kitchenDeep: true, garden: true, upholstery: true };
+      return { kitchenDeep: true, upholstery: true };
     }
     if (serviceType === 'upholstery') {
       return { upholstery: true };
@@ -147,8 +106,8 @@ export default function PricingCalculator() {
               </select>
             </div>
 
-            {/* Property Size - Bedroom Dropdown for Service Apartments and Periodical */}
-            {(serviceType === 'serviceApartments' || serviceType === 'periodical') && (
+            {/* Property Size - Bedroom Dropdown for Service Apartments */}
+            {serviceType === 'serviceApartments' && (
               <div className="mb-6">
                 <label className="block text-lg font-medium text-gray-700 mb-3">
                   {t.calculator.propertySize} ({t.calculator.bedrooms})
@@ -158,7 +117,7 @@ export default function PricingCalculator() {
                   onChange={(e) => setBedroomSelection(e.target.value)}
                   className="w-full px-4 py-3 md:py-4 min-h-[48px] text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-green focus:border-transparent"
                 >
-                  {bedroomOptions.map((option) => (
+                  {APARTMENTS.map((option) => (
                     <option key={option.key} value={option.key}>
                       {language === 'ar' ? option.labelAr : option.label}
                     </option>
@@ -168,7 +127,7 @@ export default function PricingCalculator() {
             )}
 
             {/* Property Size - Input for Other Services */}
-            {serviceType !== 'upholstery' && serviceType !== 'serviceApartments' && serviceType !== 'periodical' && (
+            {serviceType !== 'upholstery' && serviceType !== 'serviceApartments' && (
               <div className="mb-6">
                 <label className="block text-lg font-medium text-gray-700 mb-3">
                   {t.calculator.propertySize} ({serviceOptions.find(s => s.value === serviceType)?.unit})
@@ -228,7 +187,7 @@ export default function PricingCalculator() {
                         className="w-5 h-5 text-primary-green border-gray-300 rounded focus:ring-primary-green"
                       />
                       <span className="text-gray-700">
-                        {serviceType === 'periodical' ? 'Kitchen Tools & Oven Clean' : t.calculator.kitchenDeep}
+                        {t.calculator.kitchenDeep}
                       </span>
                     </label>
                   )}
@@ -275,7 +234,7 @@ export default function PricingCalculator() {
                 <div className="text-5xl font-bold">
                   {estimatedPrice.toLocaleString()} {t.common.egp}
                 </div>
-                {serviceType === 'upholstery' && estimatedPrice === 1500 && (
+                {serviceType === 'upholstery' && estimatedPrice === UPHOLSTERY_MINIMUM && (
                   <div className="text-sm mt-3 bg-white/20 rounded-lg px-4 py-2">
                     Minimum order applies
                   </div>

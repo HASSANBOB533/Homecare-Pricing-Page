@@ -1,3 +1,8 @@
+import { APARTMENTS, KITCHEN_DEEP_CLEAN, MINIMUM_SQM, PER_SQM, SERVICE_AREAS, UPHOLSTERY_MINIMUM, minimumFor, money } from './pricing';
+
+const gardenFrom = money(APARTMENTS[0].garden[0]);
+const gardenTo = money(APARTMENTS[APARTMENTS.length - 1].garden[1]);
+
 export const translations = {
   en: {
     // Header
@@ -47,7 +52,7 @@ export const translations = {
         basePrice: "Base Price",
         laundry: "+ Laundry",
         garden: "+ Garden/Terrace",
-        gardenPerSqm: "5 EGP/m²",
+        gardenPrice: `${gardenFrom} to ${gardenTo} EGP, by apartment and garden size`,
         hospitalityItems: "Hospitality Items",
         priceOnRequest: "Price on Request",
         upholsteryAddons: "Upholstery Add-ons",
@@ -56,45 +61,28 @@ export const translations = {
       deepCleaning: {
         title: "Deep Cleaning",
         subtitle: "Comprehensive cleaning with steam sanitization",
-        pricePerSqm: "30 EGP per square meter",
-        minimum: "(Minimum 1,500 EGP / 50 m²)",
+        pricePerSqm: `${PER_SQM.deepCleaning} EGP per square meter`,
+        minimum: `(Minimum ${money(minimumFor('deepCleaning'))} EGP / ${MINIMUM_SQM} m²)`,
         includesSteam: "Includes steam sanitization",
         kitchenAddon: "Kitchen Deep Clean (heavy degreasing)",
-        kitchenPrice: "+1,000 EGP",
-        garden: "+ Garden/Terrace",
-        gardenPerSqm: "8 EGP/m²",
+        kitchenPrice: `+${money(KITCHEN_DEEP_CLEAN)} EGP`,
         upholsteryAddons: "Upholstery Add-ons"
       },
       moveInOut: {
         title: "Move-In/Move-Out",
         subtitle: "Opening/Closing cleaning service",
         normal: "Normal Construction",
-        normalPrice: "40 EGP/m²",
-        normalMin: "(Minimum 2,000 EGP / 50 m²)",
+        normalPrice: `${PER_SQM.moveInOut} EGP/m²`,
+        normalMin: `(Minimum ${money(minimumFor('moveInOut'))} EGP / ${MINIMUM_SQM} m²)`,
         heavy: "Heavy Construction",
-        heavyPrice: "50 EGP/m²",
-        heavyMin: "(Minimum 2,500 EGP / 50 m²)",
+        heavyPrice: `${PER_SQM.moveInOutHeavy} EGP/m²`,
+        heavyMin: `(Minimum ${money(minimumFor('moveInOutHeavy'))} EGP / ${MINIMUM_SQM} m²)`,
         noAddons: "No add-ons available"
-      },
-      periodical: {
-        title: "Periodical Cleaning",
-        subtitle: "Regular maintenance for your home",
-        perVisit: "Per-Visit Pricing",
-        packageDiscounts: "Package Discounts",
-        visits4: "4 visits: 5% off",
-        visits8: "8 visits: 10% off",
-        visits12: "12 visits: 15% off",
-        visits24: "24 visits: 20% off",
-        kitchenAddon: "Kitchen Tools/Oven Deep Clean",
-        kitchenPrice: "+250 EGP",
-        garden: "+ Garden/Terrace",
-        gardenPerSqm: "3 EGP/m²",
-        upholsteryAddons: "Upholstery Add-ons"
       },
       upholstery: {
         title: "Upholstery Cleaning",
         subtitle: "Professional furniture cleaning",
-        minimum: "Minimum order: 1,500 EGP",
+        minimum: `Minimum order: ${money(UPHOLSTERY_MINIMUM)} EGP`,
         noAddons: "No add-ons available",
         armchair: "Armchair/Salon chair",
         singleSeat: "Single-seat sofa chair",
@@ -235,8 +223,8 @@ export const translations = {
     // Service Areas
     serviceAreas: {
       title: "Service Areas",
-      cairo: "Cairo Areas",
-      cairoList: "New Cairo (HQ), Maadi, Zamalek, Heliopolis, Sheikh Zayed, 6th of October, Nasr City, Rehab City, Katameya, Shorouk",
+      cairo: "Cairo",
+      cairoList: SERVICE_AREAS[0].en,
       northCoast: "North Coast Areas",
       northCoastBadge: "NEW!",
       northCoastList: "New Alamein, Sidi Abdelrahman, Hacienda Bay, Marassi, Almaza Bay, Telal, Fouka Bay"
@@ -354,7 +342,7 @@ export const translations = {
         basePrice: "السعر الأساسي",
         laundry: "+ غسيل الملابس",
         garden: "+ حديقة/شرفة",
-        gardenPerSqm: "5 جنيه/م²",
+        gardenPrice: `من ${gardenFrom} إلى ${gardenTo} جنيه حسب مساحة الشقة والحديقة`,
         hospitalityItems: "مستلزمات الضيافة",
         priceOnRequest: "السعر عند الطلب",
         upholsteryAddons: "إضافات تنظيف الأثاث",
@@ -363,45 +351,28 @@ export const translations = {
       deepCleaning: {
         title: "التنظيف العميق",
         subtitle: "تنظيف شامل مع التعقيم بالبخار",
-        pricePerSqm: "30 جنيه للمتر المربع",
-        minimum: "(الحد الأدنى 1,500 جنيه / 50 م²)",
+        pricePerSqm: `${PER_SQM.deepCleaning} جنيه للمتر المربع`,
+        minimum: `(الحد الأدنى ${money(minimumFor('deepCleaning'))} جنيه / ${MINIMUM_SQM} م²)`,
         includesSteam: "يشمل التعقيم بالبخار",
         kitchenAddon: "تنظيف عميق للمطبخ (إزالة الدهون الثقيلة)",
-        kitchenPrice: "+1,000 جنيه",
-        garden: "+ حديقة/شرفة",
-        gardenPerSqm: "8 جنيه/م²",
+        kitchenPrice: `+${money(KITCHEN_DEEP_CLEAN)} جنيه`,
         upholsteryAddons: "إضافات تنظيف الأثاث"
       },
       moveInOut: {
         title: "الانتقال للداخل/الخارج",
         subtitle: "خدمة التنظيف للافتتاح/الإغلاق",
         normal: "بناء عادي",
-        normalPrice: "40 جنيه/م²",
-        normalMin: "(الحد الأدنى 2,000 جنيه / 50 م²)",
+        normalPrice: `${PER_SQM.moveInOut} جنيه/م²`,
+        normalMin: `(الحد الأدنى ${money(minimumFor('moveInOut'))} جنيه / ${MINIMUM_SQM} م²)`,
         heavy: "بناء ثقيل",
-        heavyPrice: "50 جنيه/م²",
-        heavyMin: "(الحد الأدنى 2,500 جنيه / 50 م²)",
+        heavyPrice: `${PER_SQM.moveInOutHeavy} جنيه/م²`,
+        heavyMin: `(الحد الأدنى ${money(minimumFor('moveInOutHeavy'))} جنيه / ${MINIMUM_SQM} م²)`,
         noAddons: "لا توجد إضافات متاحة"
-      },
-      periodical: {
-        title: "التنظيف الدوري",
-        subtitle: "صيانة منتظمة لمنزلك",
-        perVisit: "أسعار الزيارة الواحدة",
-        packageDiscounts: "خصومات الباقات",
-        visits4: "4 زيارات: خصم 5٪",
-        visits8: "8 زيارات: خصم 10٪",
-        visits12: "12 زيارة: خصم 15٪",
-        visits24: "24 زيارة: خصم 20٪",
-        kitchenAddon: "تنظيف عميق لأدوات المطبخ والفرن",
-        kitchenPrice: "+250 جنيه",
-        garden: "+ حديقة/شرفة",
-        gardenPerSqm: "3 جنيه/م²",
-        upholsteryAddons: "إضافات تنظيف الأثاث"
       },
       upholstery: {
         title: "تنظيف الأثاث المنجد",
         subtitle: "تنظيف احترافي للأثاث",
-        minimum: "الحد الأدنى للطلب: 1,500 جنيه",
+        minimum: `الحد الأدنى للطلب: ${money(UPHOLSTERY_MINIMUM)} جنيه`,
         noAddons: "لا توجد إضافات متاحة",
         armchair: "كرسي بذراعين/كرسي صالون",
         singleSeat: "كرسي كنبة فردي",
@@ -542,8 +513,8 @@ export const translations = {
     // Service Areas
     serviceAreas: {
       title: "مناطق الخدمة",
-      cairo: "مناطق القاهرة",
-      cairoList: "القاهرة الجديدة (المقر الرئيسي)، المعادي، الزمالك، مصر الجديدة، الشيخ زايد، 6 أكتوبر، مدينة نصر، الرحاب، القطامية، الشروق",
+      cairo: "القاهرة",
+      cairoList: SERVICE_AREAS[0].ar,
       northCoast: "مناطق الساحل الشمالي",
       northCoastBadge: "جديد!",
       northCoastList: "العلمين الجديدة، سيدي عبد الرحمن، هاسيندا باي، مراسي، الماظة باي، تلال، فوكا باي"

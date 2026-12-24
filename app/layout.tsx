@@ -6,7 +6,7 @@ import Script from 'next/script';
 export const metadata: Metadata = {
   metadataBase: new URL('https://pricing.bobhomecare.com'),
   title: 'BOB Home Care | Get Instant Pricing for Cleaning Services',
-  description: 'Calculate your cleaning service price instantly. Professional cleaning for homes, Airbnb, and offices in Cairo & North Coast. 10+ years of excellence.',
+  description: 'Calculate your cleaning service price instantly. Professional cleaning for homes, Airbnb, and offices in New Cairo & North Coast. 10+ years of excellence.',
   
   // Favicon configuration
   icons: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   // Open Graph (Facebook, LinkedIn, etc.)
   openGraph: {
     title: 'BOB Home Care | Get Instant Pricing for Cleaning Services',
-    description: 'Calculate your cleaning service price instantly. Professional team with 10+ years of excellence serving Cairo & North Coast.',
+    description: 'Calculate your cleaning service price instantly. Professional team with 10+ years of excellence serving New Cairo & North Coast.',
     url: 'https://pricing.bobhomecare.com',
     siteName: 'BOB Home Care',
     images: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'BOB Home Care | Get Instant Pricing',
-    description: 'Calculate your cleaning service price instantly. Professional team serving Cairo & North Coast.',
+    description: 'Calculate your cleaning service price instantly. Professional team serving New Cairo & North Coast.',
     images: ['/images/og-image.jpg'],
     creator: '@bob_homecare',
   },
@@ -130,7 +130,7 @@ export default function RootLayout({
               '@type': 'LocalBusiness',
               name: 'Best of Bedz Home Care',
               alternateName: 'BOB Home Care',
-              description: 'Professional cleaning services in Cairo and North Coast, Egypt',
+              description: 'Professional cleaning services in New Cairo and North Coast, Egypt',
               url: 'https://pricing.bobhomecare.com',
               telephone: '+201273518887',
               email: 'cs@bobhomecare.com',
@@ -167,17 +167,7 @@ export default function RootLayout({
                 'https://www.youtube.com/@BOBHomeCare',
                 'https://www.linkedin.com/company/best-of-bedz/',
               ],
-              areaServed: [
-                'New Cairo',
-                'Maadi',
-                'Zamalek',
-                'Heliopolis',
-                'Sheikh Zayed',
-                '6th of October',
-                'Nasr City',
-                'New Alamein',
-                'North Coast',
-              ],
+              areaServed: ['New Cairo', 'North Coast'],
             }),
           }}
         />

@@ -91,14 +91,7 @@ export default function Footer() {
             <div>
               <h3 className="text-xl font-bold mb-4 text-gold-yellow">{t.serviceAreas.cairo}</h3>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li>New Cairo (HQ)</li>
-                <li>Maadi</li>
-                <li>Zamalek</li>
-                <li>Heliopolis</li>
-                <li>Sheikh Zayed</li>
-                <li>6th of October</li>
-                <li>Nasr City</li>
-                <li>Rehab City</li>
+                <li>{t.serviceAreas.cairoList}</li>
               </ul>
             </div>
 
