@@ -11,28 +11,29 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const known = (value: string | null): value is Language => value === 'ar' || value === 'en';
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
+// asked = language in the address (?lang=ar). Without it: the last choice on this device, then the browser's language.
+export function LanguageProvider({ children, asked }: { children: React.ReactNode; asked?: Language }) {
+  const [language, setLanguageState] = useState<Language>(asked || 'en');
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ar')) {
-      setLanguageState(savedLanguage);
-    }
-  }, []);
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem('language', lang);
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = lang;
-  };
+    if (asked) return;
+    let saved: string | null = null;
+    try { saved = localStorage.getItem('language'); } catch {}
+    setLanguageState(known(saved) ? saved : navigator.language.startsWith('ar') ? 'ar' : 'en');
+  }, [asked]);
 
   useEffect(() => {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = language;
   }, [language]);
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    try { localStorage.setItem('language', lang); } catch {}
+    window.history.replaceState(null, '', `?lang=${lang}${window.location.hash}`);
+  };
 
   const value: LanguageContextType = {
     language,
@@ -41,11 +42,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     dir: language === 'ar' ? 'rtl' : 'ltr',
   };
 
-  return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

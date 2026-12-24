@@ -1,83 +1,37 @@
 'use client';
 
+import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
-import { FaCheckCircle } from 'react-icons/fa';
 
 export default function Hero() {
-  const { t } = useLanguage();
-
-  // WhatsApp click handler removed - using floating button instead
-
-  // Removed scrollToBooking - now redirects to external booking site
-
-  const scrollToPricing = () => {
-    document.querySelector('#pricing')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const { t, language } = useLanguage();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(https://files.manuscdn.com/user_upload_by_module/session_file/118508883/IaDgTOdNKUSmiuuG.jpg)' }}
-      >
-        {/* Overlay removed temporarily to verify image is loading */}
-      </div>
-
-      {/* Content */}
-      <div className="container mx-auto px-4 py-24 sm:py-32 relative z-10">
-        <div className="max-w-4xl mx-auto text-center text-white">
-          {/* Headline */}
-          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            {t.hero.headline}
-          </h1>
-
-          {/* Subheadline */}
-          <p className="text-lg sm:text-xl md:text-2xl mb-8 md:mb-10 text-gray-100">
-            {t.hero.subheadline}
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-            <a
-              href="https://book.bobhomecare.com"
-              className="w-full sm:w-auto px-8 py-4 bg-gold-yellow text-gray-900 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-lg text-center"
-            >
-              {t.hero.bookNow}
-            </a>
-            <button
-              onClick={scrollToPricing}
-              className="w-full sm:w-auto px-8 py-4 bg-white text-primary-green rounded-lg font-bold text-lg hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg"
-            >
-              {t.hero.getFreeQuote}
-            </button>
-            {/* WhatsApp button removed - using floating button instead */}
+    <section className="hero">
+      <div className="in">
+        <div className="say">
+          <h1>{t.hero.headline}</h1>
+          <p>{t.hero.subheadline}</p>
+          <div className="acts">
+            <a className="btn" href="#pricing">{t.hero.getFreeQuote}</a>
+            <a className="btn ghost" href="https://book.bobhomecare.com">{t.hero.bookNow}</a>
           </div>
-
-          {/* Trust Badges */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 max-w-3xl mx-auto">
-            {[
-              { label: '10+ Years', sublabel: 'Experience' },
-              { label: '1000+', sublabel: 'Happy Clients' },
-              { label: '100%', sublabel: 'Satisfaction' },
-              { label: '7 Days', sublabel: '9 AM to 6 PM' },
-            ].map((badge, index) => (
-              <div key={index} className="bg-white/10 backdrop-blur-sm rounded-lg p-3 md:p-4">
-                <div className="flex items-center justify-center mb-2">
-                  <FaCheckCircle className="text-gold-yellow" size={20} />
-                </div>
-                <div className="text-lg md:text-2xl font-bold">{badge.label}</div>
-                <div className="text-xs md:text-sm text-gray-200">{badge.sublabel}</div>
-              </div>
-            ))}
-          </div>
+          <ul className="facts">{t.hero.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-white rounded-full flex items-start justify-center p-2">
-          <div className="w-1 h-3 bg-white rounded-full"></div>
+        <div className="folded">
+          <div className="sheet">
+            <Image
+              src="/images/hero-bedroom.jpg"
+              alt={language === 'ar' ? 'اثنان من فريق بوب هوم كير يرتبان السرير' : 'Two of our team making a bed'}
+              width={1920}
+              height={1080}
+              sizes="(min-width: 900px) 640px, 100vw"
+              priority
+            />
+          </div>
+          <svg className="flap" viewBox="0 0 100 100" aria-hidden="true">
+            <path fill="#F5DD38" d="M0 0c5 4 10 6 17 6h50c15 0 27 12 27 27v50c0 7 2 12 6 17z" />
+          </svg>
         </div>
       </div>
     </section>

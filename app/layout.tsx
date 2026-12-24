@@ -1,87 +1,22 @@
 import type { Metadata } from 'next';
-import { LanguageProvider } from '@/context/LanguageContext';
 import './globals.css';
+import './site.css';
+import './price.css';
 import Script from 'next/script';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pricing.bobhomecare.com'),
-  title: 'BOB Home Care | Get Instant Pricing for Cleaning Services',
-  description: 'Calculate your cleaning service price instantly. Professional cleaning for homes, Airbnb, and offices in New Cairo & North Coast. 10+ years of excellence.',
-  
-  // Favicon configuration
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/images/mark.svg', type: 'image/svg+xml' },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
-  
-  // Open Graph (Facebook, LinkedIn, etc.)
-  openGraph: {
-    title: 'BOB Home Care | Get Instant Pricing for Cleaning Services',
-    description: 'Calculate your cleaning service price instantly. Professional team with 10+ years of excellence serving New Cairo & North Coast.',
-    url: 'https://pricing.bobhomecare.com',
-    siteName: 'BOB Home Care',
-    images: [
-      {
-        url: '/images/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'BOB Home Care Professional Cleaning Team',
-      },
-    ],
-    locale: 'en_EG',
-    type: 'website',
-  },
-  
-  // Twitter Card
-  twitter: {
-    card: 'summary_large_image',
-    title: 'BOB Home Care | Get Instant Pricing',
-    description: 'Calculate your cleaning service price instantly. Professional team serving New Cairo & North Coast.',
-    images: ['/images/og-image.jpg'],
-    creator: '@bob_homecare',
-  },
-  
-  // Additional meta
-  keywords: [
-    'cleaning services pricing Egypt',
-    'cleaning cost calculator',
-    'home cleaning prices Cairo',
-    'professional cleaning rates',
-    'Airbnb cleaning pricing',
-    'deep cleaning cost Egypt',
-    'move in move out cleaning price',
-    'North Coast cleaning services',
-    'New Alamein cleaning',
-    'instant cleaning quote',
-    'خدمات تنظيف مصر',
-    'تنظيف منازل القاهرة',
-  ],
-  
   authors: [{ name: 'BOB Home Care' }],
   creator: 'BOB Home Care',
   publisher: 'BOB Home Care',
-  
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-  
-  verification: {
-    // Add when available
-    // google: 'your-google-verification-code',
-  },
+  robots: { index: true, follow: true },
 };
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || '';
@@ -92,12 +27,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#00875A" />
-        <meta name="msapplication-TileColor" content="#00875A" />
+        <meta name="theme-color" content="#009A56" />
+        <meta name="msapplication-TileColor" content="#009A56" />
         
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..800&family=Manrope:wght@400..800&display=swap" />
+
         {/* Google Analytics */}
         {GA_ID && (
           <>
@@ -130,7 +69,7 @@ export default function RootLayout({
               '@type': 'LocalBusiness',
               name: 'Best of Bedz Home Care',
               alternateName: 'BOB Home Care',
-              description: 'Professional cleaning services in New Cairo and North Coast, Egypt',
+              description: 'Home and apartment cleaning in New Cairo and on the North Coast, Egypt',
               url: 'https://pricing.bobhomecare.com',
               telephone: '+201273518887',
               email: 'cs@bobhomecare.com',
@@ -140,11 +79,6 @@ export default function RootLayout({
                 addressLocality: 'New Cairo',
                 addressRegion: 'Cairo',
                 addressCountry: 'EG',
-              },
-              geo: {
-                '@type': 'GeoCoordinates',
-                latitude: 30.0444,
-                longitude: 31.2357,
               },
               openingHoursSpecification: {
                 '@type': 'OpeningHoursSpecification',
@@ -173,7 +107,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
+        {children}
       </body>
     </html>
   );

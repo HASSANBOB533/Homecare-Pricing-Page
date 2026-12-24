@@ -1,257 +1,103 @@
 'use client';
 
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { APARTMENTS, UPHOLSTERY, catalogUrl, money } from '@/lib/pricing';
+import { APARTMENTS, KITCHEN_DEEP_CLEAN, MINIMUM_SQM, PER_SQM, UPHOLSTERY, catalogUrl, minimumFor, money } from '@/lib/pricing';
+
+function Prices({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+  return (
+    <div className="tw">
+      <table>
+        <thead><tr>{head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((row, r) => (
+            <tr key={r}>{row.map((cell, c) => (c ? <td key={c}>{cell}</td> : <th key={c} scope="row">{cell}</th>))}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function Services() {
   const { t, language } = useLanguage();
-  const [activeTab, setActiveTab] = useState(0);
+  const [active, setActive] = useState(0);
+  const s = t.services;
+  const ar = language === 'ar';
+  const egp = (n: number) => `${money(n)} ${t.common.egp}`;
+  const sqm = (n: number) => (ar ? `${n} متر` : `${n} m²`);
+  const size = ar ? 'مساحة البيت' : 'Home size';
+  const price = ar ? 'السعر' : 'Price';
+  const name = (row: (typeof APARTMENTS)[number]) => (ar ? row.labelAr : row.label);
 
-  const services = [
+  const tabs: { title: string; subtitle: string; head: string[]; rows: ReactNode[][]; notes: string[] }[] = [
     {
-      id: 'service-apartments',
-      title: t.services.serviceApartments.title,
-      subtitle: t.services.serviceApartments.subtitle,
-      content: (
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="bg-primary-green text-white">
-                <th className="px-4 py-3 text-left">{t.services.serviceApartments.bedrooms}</th>
-                <th className="px-4 py-3 text-right">{t.services.serviceApartments.basePrice}</th>
-                <th className="px-4 py-3 text-right">{t.services.serviceApartments.laundry}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {APARTMENTS.map((row, index) => (
-                <tr key={index} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                  <td className="px-4 py-3 font-medium">{language === 'ar' ? row.labelAr : row.label}</td>
-                  <td className="px-4 py-3 text-right">{row.price.toLocaleString()} {t.common.egp}</td>
-                  <td className="px-4 py-3 text-right">+{row.laundry.toLocaleString()} {t.common.egp}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="mt-6 space-y-4">
-            <div className="bg-gray-50 rounded-lg p-4">
-              <h4 className="font-bold text-lg mb-2">{t.services.serviceApartments.hospitalityItems}</h4>
-              <p className="text-xl text-primary-green font-bold">{t.services.serviceApartments.priceOnRequest}</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-4">
-              <h4 className="font-bold text-lg mb-2">{t.services.serviceApartments.garden}</h4>
-              <p className="text-xl text-primary-green font-bold">{t.services.serviceApartments.gardenPrice}</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-4">
-              <p className="font-medium text-gray-700">{t.services.serviceApartments.upholsteryAddons}</p>
-              <p className="text-sm text-gray-600 mt-1">Chairs: 250-350 EGP • Sofas: 400-1,200 EGP • Mattresses: 400-600 EGP</p>
-            </div>
-          </div>
-        </div>
-      ),
+      ...s.serviceApartments,
+      head: [s.serviceApartments.bedrooms, s.serviceApartments.basePrice, s.serviceApartments.laundry],
+      rows: APARTMENTS.map((row) => [name(row), egp(row.price), <span key="l" dir="ltr">+{money(row.laundry)}</span>]),
+      notes: [
+        `${s.serviceApartments.garden}: ${s.serviceApartments.gardenPrice}.`,
+        `${s.serviceApartments.hospitalityItems}: ${s.serviceApartments.priceOnRequest}.`,
+      ],
     },
     {
-      id: 'linen-rental',
-      title: t.services.linenRental.title,
-      subtitle: t.services.linenRental.subtitle,
-      content: (
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="bg-primary-green text-white">
-                <th className="px-4 py-3 text-left">{t.services.serviceApartments.bedrooms}</th>
-                <th className="px-4 py-3 text-right">{t.services.linenRental.perChange}</th>
-                <th className="px-4 py-3 text-right">{t.services.linenRental.perMonth}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {APARTMENTS.map((row, index) => (
-                <tr key={row.key} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                  <td className="px-4 py-3 font-medium">{language === 'ar' ? row.labelAr : row.label}</td>
-                  {[row.rental, row.rentalMonth].map((price, i) => (
-                    <td key={i} className="px-4 py-3 text-right">
-                      {price ? `${money(price)} ${t.common.egp}` : t.services.linenRental.onRequest}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="mt-6 space-y-4">
-            <div className="bg-gray-50 rounded-lg p-4">
-              <p className="font-bold text-gray-800">{t.services.linenRental.onTop}</p>
-              <p className="text-gray-700 mt-1">{t.services.linenRental.includes}</p>
-              <p className="text-gray-600 mt-1">{t.services.linenRental.notIncluded}</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-4">
-              <h4 className="text-xl text-primary-green font-bold mb-1">{t.services.linenRental.depositTitle}</h4>
-              <p className="text-gray-700">{t.services.linenRental.deposit}</p>
-            </div>
-          </div>
-        </div>
-      ),
+      ...s.linenRental,
+      head: [s.serviceApartments.bedrooms, s.linenRental.perChange, s.linenRental.perMonth],
+      rows: APARTMENTS.map((row) => [name(row), ...[row.rental, row.rentalMonth].map((n) => (n ? egp(n) : s.linenRental.onRequest))]),
+      notes: [
+        `${s.linenRental.onTop} ${s.linenRental.includes} ${s.linenRental.notIncluded}`,
+        `${s.linenRental.depositTitle}. ${s.linenRental.deposit}`,
+      ],
     },
     {
-      id: 'deep-cleaning',
-      title: t.services.deepCleaning.title,
-      subtitle: t.services.deepCleaning.subtitle,
-      content: (
-        <div className="space-y-6">
-          <div className="bg-gradient-to-r from-primary-green to-royal-blue text-white rounded-xl p-8 text-center">
-            <div className="text-5xl font-bold mb-2">{t.services.deepCleaning.pricePerSqm}</div>
-            <div className="text-xl">{t.services.deepCleaning.minimum}</div>
-            <div className="mt-4 text-lg opacity-90">{t.services.deepCleaning.includesSteam}</div>
-          </div>
-          <div>
-            <div className="bg-gray-50 rounded-xl p-6">
-              <h4 className="font-bold text-xl mb-2">{t.services.deepCleaning.kitchenAddon}</h4>
-              <p className="text-2xl text-primary-green font-bold">{t.services.deepCleaning.kitchenPrice}</p>
-            </div>
-          </div>
-          <div className="bg-gray-50 rounded-lg p-4">
-            <p className="font-medium text-gray-700">{t.services.deepCleaning.upholsteryAddons}</p>
-            <p className="text-sm text-gray-600 mt-1">Chairs: 250-350 EGP • Sofas: 400-1,200 EGP • Mattresses: 400-600 EGP</p>
-          </div>
-        </div>
-      ),
+      ...s.deepCleaning,
+      head: [size, price],
+      rows: [
+        [ar ? `حتى ${MINIMUM_SQM} متر` : `Up to ${MINIMUM_SQM} m²`, egp(minimumFor('deepCleaning'))],
+        ...[100, 150, 200].map((n) => [sqm(n), egp(n * PER_SQM.deepCleaning)]),
+        [s.deepCleaning.kitchenAddon, <span key="k" dir="ltr">+{money(KITCHEN_DEEP_CLEAN)}</span>],
+      ],
+      notes: [`${s.deepCleaning.pricePerSqm}. ${s.deepCleaning.includesSteam}.`],
     },
     {
-      id: 'move-in-out',
-      title: t.services.moveInOut.title,
-      subtitle: t.services.moveInOut.subtitle,
-      content: (
-        <div className="space-y-6">
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-gradient-to-br from-royal-blue to-primary-green text-white rounded-xl p-8 text-center">
-              <h4 className="text-2xl font-bold mb-4">{t.services.moveInOut.normal}</h4>
-              <div className="text-4xl font-bold mb-2">{t.services.moveInOut.normalPrice}</div>
-              <div className="text-lg opacity-90">{t.services.moveInOut.normalMin}</div>
-            </div>
-            <div className="bg-gradient-to-br from-primary-green to-royal-blue text-white rounded-xl p-8 text-center">
-              <h4 className="text-2xl font-bold mb-4">{t.services.moveInOut.heavy}</h4>
-              <div className="text-4xl font-bold mb-2">{t.services.moveInOut.heavyPrice}</div>
-              <div className="text-lg opacity-90">{t.services.moveInOut.heavyMin}</div>
-            </div>
-          </div>
-          <div className="bg-gray-100 rounded-lg p-4 text-center">
-            <p className="font-medium text-gray-700">{t.services.moveInOut.noAddons}</p>
-          </div>
-        </div>
-      ),
+      ...s.moveInOut,
+      head: [ar ? 'حالة البيت' : 'Condition', ar ? 'للمتر' : 'Per m²', ar ? 'أقل طلب' : 'Smallest order'],
+      rows: [
+        [s.moveInOut.normal, egp(PER_SQM.moveInOut), egp(minimumFor('moveInOut'))],
+        [s.moveInOut.heavy, egp(PER_SQM.moveInOutHeavy), egp(minimumFor('moveInOutHeavy'))],
+      ],
+      notes: [],
     },
     {
-      id: 'upholstery',
-      title: t.services.upholstery.title,
-      subtitle: t.services.upholstery.subtitle,
-      content: (
-        <div className="space-y-6">
-          <div className="bg-primary-green text-white rounded-xl p-6 text-center">
-            <p className="text-xl font-bold">{t.services.upholstery.minimum}</p>
-            <p className="text-sm mt-2 opacity-90">{t.services.upholstery.noAddons}</p>
-          </div>
-          <div className="space-y-4">
-            <div>
-              <h4 className="font-bold text-lg mb-3 text-gray-800">{t.services.upholstery.chairs}</h4>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.armchair}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.armchair.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.singleSeat}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.singleSeat.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h4 className="font-bold text-lg mb-3 text-gray-800">{t.services.upholstery.sofas}</h4>
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.twoSeater}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.twoSeater.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.threeSeater}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.threeSeater.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.fourSeater}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.fourSeater.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.lShape}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.lShape.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.sectional}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.sectional.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h4 className="font-bold text-lg mb-3 text-gray-800">{t.services.upholstery.mattresses}</h4>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.smallMattress}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.smallMattress.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <p className="text-sm text-gray-600">{t.services.upholstery.largeMattress}</p>
-                  <p className="text-lg font-bold text-primary-green">{UPHOLSTERY.largeMattress.toLocaleString('en-US')} {t.common.egp}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ),
+      ...s.upholstery,
+      head: [ar ? 'القطعة' : 'Piece', price],
+      rows: (Object.keys(UPHOLSTERY) as (keyof typeof UPHOLSTERY)[]).map((key) => [s.upholstery[key], egp(UPHOLSTERY[key])]),
+      notes: [`${s.upholstery.minimum}.`],
     },
   ];
+  const tab = tabs[active];
 
   return (
-    <section id="services" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
-          {t.services.title}
-        </h2>
-
-        {/* Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-12">
-          {services.map((service, index) => (
-            <button
-              key={service.id}
-              onClick={() => setActiveTab(index)}
-              className={`px-3 md:px-6 py-2 md:py-3 rounded-lg font-medium text-sm md:text-base transition-all ${
-                activeTab === index
-                  ? 'bg-primary-green text-white shadow-lg scale-105'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              {service.title}
+    <section id="services">
+      <div className="in">
+        <h2>{s.title}</h2>
+        <div className="tabs" role="tablist" aria-label={s.title}>
+          {tabs.map((item, index) => (
+            <button key={index} type="button" role="tab" id={`tab-${index}`} aria-controls="panel" aria-selected={active === index} onClick={() => setActive(index)}>
+              {item.title}
             </button>
           ))}
         </div>
-
-        {/* Active Service Content */}
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-xl p-4 md:p-8">
-            <h3 className="text-2xl md:text-3xl font-bold mb-2 text-gray-800">
-              {services[activeTab].title}
-            </h3>
-            <p className="text-base md:text-lg text-gray-600 mb-6 md:mb-8">
-              {services[activeTab].subtitle}
-            </p>
-            {services[activeTab].content}
+        <div className="panel" role="tabpanel" id="panel" aria-labelledby={`tab-${active}`}>
+          <div>
+            <h3>{tab.title}</h3>
+            <p>{tab.subtitle}</p>
+            {tab.notes.map((note) => <p className="note" key={note}>{note}</p>)}
           </div>
+          <Prices head={tab.head} rows={tab.rows} />
         </div>
-        <div className="text-center mt-10">
-          <a
-            href={catalogUrl(language)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-primary-green text-white font-bold px-8 py-4 rounded-lg hover:opacity-90 transition-opacity"
-          >
-            {t.services.downloadCatalog}
-          </a>
+        <div className="acts">
+          <a className="btn line" href={catalogUrl(language)} target="_blank" rel="noopener noreferrer">{s.downloadCatalog}</a>
         </div>
       </div>
     </section>

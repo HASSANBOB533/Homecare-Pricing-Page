@@ -1,23 +1,25 @@
 'use client';
 
-import { FaWhatsapp } from 'react-icons/fa';
+import { useLanguage } from '@/context/LanguageContext';
 import { trackWhatsAppClick } from '@/lib/analytics';
+import Icon from './Icon';
 
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '201273518887';
+const NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '201273518887';
 
 export default function WhatsAppButton() {
-  const handleClick = () => {
-    trackWhatsAppClick('floating_button');
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Hello! I'm interested in your cleaning services.`, '_blank');
-  };
+  const { language } = useLanguage();
+  const text = language === 'ar' ? 'مرحباً، أريد حجز تنظيف.' : 'Hello, I would like to book a cleaning.';
 
   return (
-    <button
-      onClick={handleClick}
-      className="fixed bottom-20 md:bottom-6 right-6 z-50 bg-[#25D366] text-white p-3 md:p-4 rounded-full shadow-lg hover:scale-110 transition-transform w-12 h-12 md:w-14 md:h-14 flex items-center justify-center"
-      aria-label="Contact us on WhatsApp"
+    <a
+      className="float"
+      href={`https://wa.me/${NUMBER}?text=${encodeURIComponent(text)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackWhatsAppClick('floating_button')}
+      aria-label={language === 'ar' ? 'تواصل معنا على واتساب' : 'Message us on WhatsApp'}
     >
-      <FaWhatsapp className="w-6 h-6 md:w-8 md:h-8" />
-    </button>
+      <Icon name="wa" />
+    </a>
   );
 }

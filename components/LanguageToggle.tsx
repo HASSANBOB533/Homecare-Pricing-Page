@@ -4,14 +4,11 @@ import { useLanguage } from '@/context/LanguageContext';
 
 export default function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
+  const other = language === 'en' ? 'ar' : 'en';
 
   return (
-    <button
-      onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
-      className="px-4 py-2 rounded-lg bg-primary-green text-white hover:bg-opacity-90 transition-colors"
-      aria-label="Toggle Language"
-    >
-      {language === 'en' ? 'العربية' : 'English'}
+    <button type="button" className="lang" lang={other} onClick={() => setLanguage(other)}>
+      {other === 'ar' ? 'العربية' : 'English'}
     </button>
   );
 }

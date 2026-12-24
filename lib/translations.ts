@@ -11,56 +11,57 @@ export const translations = {
       pricing: "Pricing",
       about: "About",
       contact: "Contact",
-      bookNow: "Book Now"
+      bookNow: "Book a visit"
     },
     
     // Hero
     hero: {
-      headline: "Professional Cleaning Services with International Hospitality Standards",
-      subheadline: "Egypt's Premier Home Care Service - 10+ Years of Excellence",
-      bookNow: "Book Now",
-      getFreeQuote: "Get Free Quote",
+      headline: "Work out your cleaning price",
+      subheadline: "Choose the service and the size of your home. The price appears straight away.",
+      bookNow: "Book a visit",
+      getFreeQuote: "Get the price",
+      facts: ["10+ years of experience", "1,000+ clients", "Every day, 9 AM to 6 PM"],
       whatsappUs: "WhatsApp Us"
     },
     
     // What Makes Us Different
     different: {
-      title: "What Makes Us Different",
-      weInclude: "We Include",
-      budgetCompetitors: "Budget Competitors",
+      title: "What the price includes",
+      weInclude: "With us",
+      budgetCompetitors: "With cheaper cleaners",
       equipment: "All professional equipment",
-      supplies: "All cleaning supplies (eco-friendly)",
-      steam: "Steam sanitization (kills 99.9% bacteria)",
-      trained: "Trained professionals (10+ years)",
-      guarantee: "100% satisfaction guarantee",
-      supervision: "Quality supervision & inspection",
-      youProvide: "You provide",
-      youBuy: "You buy",
+      supplies: "All cleaning products",
+      steam: "Steam cleaning",
+      trained: "A trained team in uniform",
+      guarantee: "If something is not right, we clean it again for free",
+      supervision: "A supervisor checks the work",
+      youProvide: "You provide it",
+      youBuy: "You buy them",
       notAvailable: "Not available",
-      basicLabor: "Basic labor",
-      noRecourse: "No recourse",
-      noOversight: "No oversight"
+      basicLabor: "Casual workers",
+      noRecourse: "No guarantee",
+      noOversight: "No supervisor"
     },
     
     // Services
     services: {
-      title: "Our Services",
+      title: "Price list",
       downloadCatalog: "Download our service catalog",
       serviceApartments: {
-        title: "Service Apartments",
-        subtitle: "Perfect for Airbnb hosts, holiday home owners",
+        title: "Service apartments",
+        subtitle: "Between guests, for Airbnb, Booking.com and holiday homes",
         bedrooms: "Bedrooms",
-        basePrice: "Base Price",
-        laundry: "+ Laundry",
-        garden: "+ Garden/Terrace",
+        basePrice: "Cleaning",
+        laundry: "Linen laundry",
+        garden: "Garden or terrace",
         gardenPrice: `${gardenFrom} to ${gardenTo} EGP, by apartment and garden size`,
-        hospitalityItems: "Hospitality Items",
-        priceOnRequest: "Price on Request",
+        hospitalityItems: "Guest supplies such as soap, shampoo and coffee",
+        priceOnRequest: "price on request",
         upholsteryAddons: "Upholstery Add-ons",
         studio: "Studio/1BR"
       },
       linenRental: {
-        title: "Linen Rental",
+        title: "Linen rental",
         subtitle: "Clean hotel linen for every guest, without buying your own",
         perChange: "Each change",
         perMonth: "Or per month",
@@ -72,7 +73,7 @@ export const translations = {
         deposit: "Paid once for each contract year. We only deduct lost pieces and damage beyond normal use, at cost, and return the rest at the end."
       },
       deepCleaning: {
-        title: "Deep Cleaning",
+        title: "Deep cleaning",
         subtitle: "Comprehensive cleaning with steam sanitization",
         pricePerSqm: `${PER_SQM.deepCleaning} EGP per square meter`,
         minimum: `(Minimum ${money(minimumFor('deepCleaning'))} EGP / ${MINIMUM_SQM} m²)`,
@@ -82,19 +83,19 @@ export const translations = {
         upholsteryAddons: "Upholstery Add-ons"
       },
       moveInOut: {
-        title: "Move-In/Move-Out",
-        subtitle: "Opening/Closing cleaning service",
-        normal: "Normal Construction",
+        title: "Move-in and move-out",
+        subtitle: "After building work, before you move in, and to open or close a summer home",
+        normal: "Painting, small repairs, light dust",
         normalPrice: `${PER_SQM.moveInOut} EGP/m²`,
         normalMin: `(Minimum ${money(minimumFor('moveInOut'))} EGP / ${MINIMUM_SQM} m²)`,
-        heavy: "Heavy Construction",
+        heavy: "Full renovation or new building",
         heavyPrice: `${PER_SQM.moveInOutHeavy} EGP/m²`,
         heavyMin: `(Minimum ${money(minimumFor('moveInOutHeavy'))} EGP / ${MINIMUM_SQM} m²)`,
         noAddons: "No add-ons available"
       },
       upholstery: {
-        title: "Upholstery Cleaning",
-        subtitle: "Professional furniture cleaning",
+        title: "Sofas, chairs and mattresses",
+        subtitle: "Deep cleaning of fabric, at your home",
         minimum: `Minimum order: ${money(UPHOLSTERY_MINIMUM)} EGP`,
         noAddons: "No add-ons available",
         armchair: "Armchair/Salon chair",
@@ -114,108 +115,112 @@ export const translations = {
     
     // Pricing Calculator
     calculator: {
-      title: "Get Your Instant Quote",
-      selectService: "Select Service Type",
-      propertySize: "Property Size",
+      title: "Your price",
+      selectService: "Service",
+      propertySize: "Size of your home",
       bedrooms: "bedrooms",
       squareMeters: "square meters",
-      addOns: "Add-ons",
-      laundry: "Laundry Service",
+      addOns: "Extras",
+      laundry: "Linen laundry",
       linenRental: "Linen rental",
-      gardenSize: "Garden/Terrace Size (m²)",
-      kitchenDeep: "Kitchen Deep Clean",
+      gardenSize: "Garden or terrace, in m²",
+      kitchenDeep: "Kitchen deep clean, with heavy grease removal",
       kitchenToolsOven: "Kitchen Tools/Oven Deep Clean",
-      upholsteryItems: "Upholstery Items",
+      upholsteryItems: "Sofas, chairs and mattresses: how many?",
       selectItems: "Select items to clean",
-      estimatedPrice: "Estimated Price",
-      minimumApplies: "Minimum order applies",
-      getQuote: "Get Quote on WhatsApp",
+      estimatedPrice: "Estimated price",
+      minimumApplies: "This is the smallest order.",
+      confirm: "We confirm the final price on WhatsApp before we come.",
+      hello: "Hello, I would like a price for",
+      withLaundry: "with linen laundry",
+      withLinen: "with linen laundry and linen rental",
+      getQuote: "Send on WhatsApp",
       enterSizeInSqm: "Enter size in m²",
       enterPropertySize: "Enter property size"
     },
     
     // How It Works
     howItWorks: {
-      title: "How It Works",
+      title: "How it works",
       step1: {
-        title: "Choose Your Service",
-        description: "Select from our range of professional cleaning services"
+        title: "Choose the service",
+        description: "And the size of your home."
       },
       step2: {
-        title: "Get Your Quote",
-        description: "Receive an instant price estimate"
+        title: "See the price",
+        description: "It appears straight away."
       },
       step3: {
-        title: "Schedule Appointment",
-        description: "Pick a convenient date and time"
+        title: "Pick a day",
+        description: "On WhatsApp, at a time that suits you."
       },
       step4: {
-        title: "Secure Payment",
-        description: "Pay securely through multiple methods"
+        title: "Pay your way",
+        description: "Cash, card or bank transfer."
       },
       step5: {
-        title: "We Clean, You Relax",
-        description: "Our professional team handles everything"
+        title: "We clean",
+        description: "We bring all the equipment and products."
       },
       step6: {
-        title: "Enjoy Your Spotless Space",
-        description: "100% satisfaction guaranteed"
+        title: "You check",
+        description: "If something is not right, we clean it again for free."
       }
     },
     
     // Special Offers
     offers: {
-      title: "Special Offers",
+      title: "Offers and extra charges",
       propertyManager: {
-        title: "Property Manager Discount",
-        description: "5-10% off for managing 5+ properties"
+        title: "Property managers",
+        description: "5% to 10% off if you manage 5 properties or more."
       },
       referral: {
-        title: "Referral Program",
-        description: "Both you and your friend get 10% off"
+        title: "Bring a friend",
+        description: "You and your friend each get 10% off."
       },
       emergency: {
-        title: "Same-Day Emergency",
-        description: "+25% premium for immediate service"
+        title: "Same day",
+        description: "If a team is free, for 25% extra."
       },
       late: {
         title: "After 6 PM",
-        description: `We can stay later by agreement, for ${LATE_EXTRA}% extra`
+        description: `We can stay later by agreement, for ${LATE_EXTRA}% extra.`
       }
     },
     
     // Why Choose Us
     whyChooseUs: {
-      title: "Why Choose Us",
+      title: "Why people choose us",
       experience: {
-        title: "10+ Years Experience",
-        description: "Trusted by thousands of customers"
+        title: "10+ years of experience",
+        description: "More than 1,000 clients."
       },
       trained: {
-        title: "Trained & Vetted Team",
-        description: "Professional, reliable staff"
+        title: "A trained team",
+        description: "The same standards on every visit."
       },
       ecoFriendly: {
-        title: "Eco-Friendly Products",
-        description: "Safe for children and pets"
+        title: "Safe products",
+        description: "Safe for children and pets."
       },
       guarantee: {
-        title: "100% Satisfaction Guarantee",
-        description: "We ensure you're completely happy"
+        title: "Free second clean",
+        description: "If something is not right, we clean it again for free."
       },
       checklists: {
-        title: "70-150 Task Checklists",
-        description: "Thorough, systematic cleaning"
+        title: "A written checklist",
+        description: "70 to 150 tasks, depending on the home."
       },
       equipment: {
-        title: "All Equipment Included",
-        description: "We bring everything needed"
+        title: "All equipment included",
+        description: "We bring everything."
       }
     },
     
     // Testimonials
     testimonials: {
-      title: "What Our Clients Say",
+      title: "What clients say",
       testimonial1: {
         name: "Ahmed M.",
         role: "Property Manager, New Cairo",
@@ -240,36 +245,37 @@ export const translations = {
     
     // Service Areas
     serviceAreas: {
-      title: "Service Areas",
-      cairo: "Cairo",
+      title: "Where we work",
+      cairo: "New Cairo",
       cairoList: SERVICE_AREAS[0].en,
-      northCoast: "North Coast Areas",
-      northCoastBadge: "NEW!",
-      northCoastList: "New Alamein, Sidi Abdelrahman, Hacienda Bay, Marassi, Almaza Bay, Telal, Fouka Bay"
+      northCoast: "North Coast",
+      northCoastBadge: "New",
+      samePrices: "Prices are the same in both areas.",
+      northCoastList: "Marina, New Alamein, Marassi, Sidi Abdel Rahman, Hacienda, Telal, Fouka Bay, Almaza Bay, Mountain View"
     },
     
     // FAQ
     faq: {
-      title: "Frequently Asked Questions",
+      title: "Questions people ask",
       q1: {
         question: "Do I need to provide cleaning supplies or equipment?",
-        answer: "No! We bring all professional equipment and eco-friendly cleaning supplies. You don't need to provide anything."
+        answer: "No. We bring all the equipment and cleaning products."
       },
       q2: {
         question: "Are your products safe for children and pets?",
-        answer: "Absolutely! We use eco-friendly, non-toxic products that are completely safe for children and pets."
+        answer: "Yes. We use products that are safe for children and pets."
       },
       q3: {
         question: "Do I need to be home during the cleaning?",
-        answer: "Not necessarily. Many clients provide access and go about their day. We're fully insured and our team is thoroughly vetted."
+        answer: "No. Many clients give us access and get on with their day."
       },
       q4: {
         question: "What if I'm not satisfied with the cleaning?",
-        answer: "We offer a 100% satisfaction guarantee. If you're not happy, we'll come back and make it right at no additional charge."
+        answer: "Tell us, and we clean what you did not like again, for free."
       },
       q5: {
         question: "How far in advance do I need to book?",
-        answer: "We recommend booking 2-3 days in advance. Same-day service is available for emergencies with a 25% premium."
+        answer: "Two or three days is best. We can also come the same day if a team is free, for 25% extra."
       }
     },
     
@@ -291,14 +297,23 @@ export const translations = {
     
     // Footer
     footer: {
-      contact: "Contact Us",
-      phone: "Phone/WhatsApp",
+      contact: "Contact",
+      phone: "Phone",
       email: "Email",
-      location: "Business Plus Complex, New Cairo, Egypt",
-      hours: `Hours: 9:00 AM - 6:00 PM, 7 days. Later by agreement, +${LATE_EXTRA}%`,
+      location: "Business Plus Complex, New Cairo",
+      hours: `Every day, 9 AM to 6 PM`,
+      tagline: "Where quality meets hospitality.",
+      ready: "Ready for a clean home?",
+      readyText: "Send us a WhatsApp and we reply with the price and the time.",
+      website: "Website",
+      home: "Home page",
+      blog: "Blog",
+      questions: "Questions",
+      privacy: "Privacy",
+      payment: "Payment: cash, card, bank transfer",
       followUs: "Follow Us",
       paymentMethods: "Payment Methods",
-      copyright: "© 2024 Best of Bedz Home Care. All rights reserved."
+      copyright: "© 2026 Best of Bedz Home Care"
     },
     
     // Common
@@ -324,45 +339,46 @@ export const translations = {
     
     // Hero
     hero: {
-      headline: "خدمات تنظيف احترافية بمعايير الضيافة العالمية",
-      subheadline: "خدمة العناية بالمنزل الأولى في مصر - أكثر من 10 سنوات من التميز",
+      headline: "احسب سعر التنظيف",
+      subheadline: "اختر الخدمة ومساحة البيت، ويظهر لك السعر فوراً.",
       bookNow: "احجز الآن",
-      getFreeQuote: "احصل على عرض سعر مجاني",
+      getFreeQuote: "اعرف السعر",
+      facts: ["خبرة أكثر من 10 سنوات", "أكثر من 1,000 عميل", "كل يوم من 9 صباحاً إلى 6 مساءً"],
       whatsappUs: "تواصل عبر واتساب"
     },
     
     // What Makes Us Different
     different: {
-      title: "ما يميزنا عن الآخرين",
-      weInclude: "نحن نوفر",
-      budgetCompetitors: "المنافسون العاديون",
-      equipment: "جميع المعدات الاحترافية",
-      supplies: "جميع مواد التنظيف (صديقة للبيئة)",
-      steam: "التعقيم بالبخار (يقضي على 99.9٪ من البكتيريا)",
-      trained: "محترفون مدربون (أكثر من 10 سنوات)",
-      guarantee: "ضمان الرضا 100٪",
-      supervision: "إشراف وفحص الجودة",
-      youProvide: "أنت توفر",
-      youBuy: "أنت تشتري",
+      title: "ماذا يشمل السعر",
+      weInclude: "معنا",
+      budgetCompetitors: "مع الأرخص",
+      equipment: "كل المعدات",
+      supplies: "كل مواد التنظيف",
+      steam: "التنظيف بالبخار",
+      trained: "فريق مدرّب بزي موحد",
+      guarantee: "إذا لم يعجبك شيء نعيد تنظيفه مجاناً",
+      supervision: "مشرف يراجع العمل",
+      youProvide: "توفرها أنت",
+      youBuy: "تشتريها أنت",
       notAvailable: "غير متوفر",
-      basicLabor: "عمالة أساسية",
+      basicLabor: "عمالة غير ثابتة",
       noRecourse: "لا يوجد ضمان",
       noOversight: "لا يوجد إشراف"
     },
     
     // Services
     services: {
-      title: "خدماتنا",
+      title: "قائمة الأسعار",
       downloadCatalog: "حمّل كتالوج الخدمات والأسعار",
       serviceApartments: {
-        title: "خدمة الشقق المفروشة",
-        subtitle: "مثالية لأصحاب الشقق على Airbnb والمنازل السياحية",
+        title: "الشقق الفندقية",
+        subtitle: "بين الضيوف، لشقق Airbnb وBooking.com وبيوت الإجازات",
         bedrooms: "غرف النوم",
-        basePrice: "السعر الأساسي",
-        laundry: "+ غسيل المفروشات",
-        garden: "+ حديقة/شرفة",
+        basePrice: "التنظيف",
+        laundry: "غسيل المفروشات",
+        garden: "الحديقة أو التراس",
         gardenPrice: `من ${gardenFrom} إلى ${gardenTo} جنيه حسب مساحة الشقة والحديقة`,
-        hospitalityItems: "مستلزمات الضيافة",
+        hospitalityItems: "مستلزمات الضيوف مثل الصابون والشامبو والقهوة",
         priceOnRequest: "السعر عند الطلب",
         upholsteryAddons: "إضافة تنظيف الكنب والمراتب",
         studio: "استوديو/غرفة واحدة"
@@ -381,39 +397,39 @@ export const translations = {
       },
       deepCleaning: {
         title: "التنظيف العميق",
-        subtitle: "تنظيف شامل مع التعقيم بالبخار",
+        subtitle: "لبيت يحتاج أكثر من التنظيف العادي",
         pricePerSqm: `${PER_SQM.deepCleaning} جنيه للمتر المربع`,
         minimum: `(الحد الأدنى ${money(minimumFor('deepCleaning'))} جنيه / ${MINIMUM_SQM} م²)`,
-        includesSteam: "يشمل التعقيم بالبخار",
+        includesSteam: "التنظيف بالبخار ضمن السعر",
         kitchenAddon: "تنظيف عميق للمطبخ (إزالة الدهون الثقيلة)",
         kitchenPrice: `+${money(KITCHEN_DEEP_CLEAN)} جنيه`,
         upholsteryAddons: "إضافة تنظيف الكنب والمراتب"
       },
       moveInOut: {
-        title: "الانتقال للداخل/الخارج",
-        subtitle: "خدمة التنظيف للافتتاح/الإغلاق",
-        normal: "بناء عادي",
+        title: "الانتقال والافتتاح والإغلاق",
+        subtitle: "بعد التشطيب، وقبل السكن، ولفتح أو إغلاق بيت المصيف",
+        normal: "دهان وإصلاحات بسيطة وغبار خفيف",
         normalPrice: `${PER_SQM.moveInOut} جنيه/م²`,
         normalMin: `(الحد الأدنى ${money(minimumFor('moveInOut'))} جنيه / ${MINIMUM_SQM} م²)`,
-        heavy: "بناء ثقيل",
+        heavy: "تجديد كامل أو مبنى جديد",
         heavyPrice: `${PER_SQM.moveInOutHeavy} جنيه/م²`,
         heavyMin: `(الحد الأدنى ${money(minimumFor('moveInOutHeavy'))} جنيه / ${MINIMUM_SQM} م²)`,
         noAddons: "لا توجد إضافات متاحة"
       },
       upholstery: {
-        title: "تنظيف الكنب والكراسي والمراتب",
-        subtitle: "تنظيف احترافي للأثاث",
+        title: "الكنب والكراسي والمراتب",
+        subtitle: "تنظيف عميق للأقمشة في بيتك",
         minimum: `الحد الأدنى للطلب: ${money(UPHOLSTERY_MINIMUM)} جنيه`,
         noAddons: "لا توجد إضافات متاحة",
-        armchair: "كرسي بذراعين/كرسي صالون",
+        armchair: "كرسي بذراعين أو كرسي صالون",
         singleSeat: "كرسي كنبة فردي",
         twoSeater: "كنبة مقعدين",
         threeSeater: "كنبة 3 مقاعد",
         fourSeater: "كنبة 4 مقاعد",
         lShape: "كنبة على شكل L",
-        sectional: "كنبة قطاعية",
-        smallMattress: "مرتبة صغيرة (فردية/توأم)",
-        largeMattress: "مرتبة كبيرة (مزدوجة/كينج)",
+        sectional: "ركنة كبيرة متعددة القطع",
+        smallMattress: "مرتبة صغيرة",
+        largeMattress: "مرتبة كبيرة",
         chairs: "كراسي",
         sofas: "كنب",
         mattresses: "مراتب"
@@ -422,22 +438,26 @@ export const translations = {
     
     // Pricing Calculator
     calculator: {
-      title: "احصل على عرض السعر الفوري",
-      selectService: "اختر نوع الخدمة",
-      propertySize: "حجم العقار",
-      bedrooms: "غرف نوم",
-      squareMeters: "متر مربع",
+      title: "سعرك",
+      selectService: "الخدمة",
+      propertySize: "مساحة البيت",
+      bedrooms: "غرف النوم",
+      squareMeters: "بالمتر المربع",
       addOns: "الإضافات",
-      laundry: "خدمة الغسيل",
+      laundry: "غسيل المفروشات",
       linenRental: "تأجير المفروشات والفوط",
-      gardenSize: "حجم الحديقة/الشرفة (م²)",
-      kitchenDeep: "تنظيف عميق للمطبخ",
+      gardenSize: "مساحة الحديقة أو التراس بالمتر",
+      kitchenDeep: "تنظيف عميق للمطبخ وإزالة الدهون الصعبة",
       kitchenToolsOven: "تنظيف عميق لأدوات المطبخ والفرن",
-      upholsteryItems: "قطع الأثاث",
+      upholsteryItems: "الكنب والكراسي والمراتب: كم قطعة؟",
       selectItems: "اختر القطع للتنظيف",
       estimatedPrice: "السعر التقديري",
-      minimumApplies: "ينطبق الحد الأدنى للطلب",
-      getQuote: "احصل على عرض سعر عبر واتساب",
+      minimumApplies: "هذا هو الحد الأدنى للطلب.",
+      confirm: "نؤكد لك السعر النهائي على واتساب قبل أن نأتي.",
+      hello: "مرحباً، أريد سعر",
+      withLaundry: "مع غسيل المفروشات",
+      withLinen: "مع غسيل المفروشات وتأجيرها",
+      getQuote: "أرسل على واتساب",
       enterSizeInSqm: "أدخل الحجم بالمتر المربع",
       enterPropertySize: "أدخل حجم العقار"
     },
@@ -446,49 +466,49 @@ export const translations = {
     howItWorks: {
       title: "كيف نعمل",
       step1: {
-        title: "اختر خدمتك",
-        description: "اختر من مجموعتنا من خدمات التنظيف الاحترافية"
+        title: "اختر الخدمة",
+        description: "ومساحة البيت."
       },
       step2: {
-        title: "احصل على عرض السعر",
-        description: "احصل على تقدير فوري للسعر"
+        title: "اعرف السعر",
+        description: "يظهر لك فوراً."
       },
       step3: {
-        title: "حدد موعد",
-        description: "اختر تاريخ ووقت مناسب"
+        title: "اختر اليوم",
+        description: "على واتساب، في الوقت الذي يناسبك."
       },
       step4: {
-        title: "الدفع الآمن",
-        description: "ادفع بأمان من خلال طرق متعددة"
+        title: "ادفع كما تحب",
+        description: "نقداً أو بالبطاقة أو بتحويل بنكي."
       },
       step5: {
-        title: "نحن ننظف، أنت تسترخي",
-        description: "فريقنا المحترف يتولى كل شيء"
+        title: "نحن ننظف",
+        description: "ونحضر كل المعدات والمواد معنا."
       },
       step6: {
-        title: "استمتع بمساحتك النظيفة",
-        description: "ضمان الرضا 100٪"
+        title: "راجع بنفسك",
+        description: "إذا لم يعجبك شيء نعيد تنظيفه مجاناً."
       }
     },
     
     // Special Offers
     offers: {
-      title: "العروض الخاصة",
+      title: "العروض والرسوم الإضافية",
       propertyManager: {
-        title: "خصم مدير العقارات",
-        description: "خصم 5-10٪ لإدارة 5+ عقارات"
+        title: "مديرو العقارات",
+        description: "خصم من 5% إلى 10% لمن يدير 5 عقارات أو أكثر."
       },
       referral: {
-        title: "برنامج الإحالة",
-        description: "أنت وصديقك تحصلان على خصم 10٪"
+        title: "رشّحنا لصديق",
+        description: "خصم 10% لك و10% لصديقك."
       },
       emergency: {
-        title: "خدمة طوارئ في نفس اليوم",
-        description: "+25٪ رسوم إضافية للخدمة الفورية"
+        title: "في نفس اليوم",
+        description: "إذا كان هناك فريق متاح، بزيادة 25%."
       },
       late: {
         title: "بعد الساعة 6 مساءً",
-        description: `يمكن أن نستمر بعد السادسة بالاتفاق بزيادة ${LATE_EXTRA}٪`
+        description: `يمكن أن نستمر بعد السادسة بالاتفاق، بزيادة ${LATE_EXTRA}%.`
       }
     },
     
@@ -497,27 +517,27 @@ export const translations = {
       title: "لماذا تختارنا",
       experience: {
         title: "خبرة أكثر من 10 سنوات",
-        description: "موثوق به من قبل آلاف العملاء"
+        description: "أكثر من 1,000 عميل."
       },
       trained: {
-        title: "فريق مدرب ومفحوص",
-        description: "موظفون محترفون وموثوقون"
+        title: "فريق مدرّب",
+        description: "نفس المستوى في كل زيارة."
       },
       ecoFriendly: {
-        title: "منتجات صديقة للبيئة",
-        description: "آمنة للأطفال والحيوانات الأليفة"
+        title: "منتجات آمنة",
+        description: "آمنة للأطفال والحيوانات الأليفة."
       },
       guarantee: {
-        title: "ضمان الرضا 100٪",
-        description: "نضمن رضاك التام"
+        title: "إعادة تنظيف مجانية",
+        description: "إذا لم يعجبك شيء نعيد تنظيفه مجاناً."
       },
       checklists: {
-        title: "70-150 قائمة مهام",
-        description: "تنظيف شامل ومنهجي"
+        title: "قائمة مهام مكتوبة",
+        description: "من 70 إلى 150 مهمة حسب البيت."
       },
       equipment: {
-        title: "جميع المعدات متضمنة",
-        description: "نحضر كل ما هو مطلوب"
+        title: "كل المعدات ضمن السعر",
+        description: "نحضر كل شيء معنا."
       }
     },
     
@@ -548,12 +568,13 @@ export const translations = {
     
     // Service Areas
     serviceAreas: {
-      title: "مناطق الخدمة",
-      cairo: "القاهرة",
+      title: "أين نعمل",
+      cairo: "القاهرة الجديدة",
       cairoList: SERVICE_AREAS[0].ar,
-      northCoast: "مناطق الساحل الشمالي",
-      northCoastBadge: "جديد!",
-      northCoastList: "العلمين الجديدة، سيدي عبد الرحمن، هاسيندا باي، مراسي، الماظة باي، تلال، فوكا باي"
+      northCoast: "الساحل الشمالي",
+      northCoastBadge: "جديد",
+      samePrices: "الأسعار واحدة في المنطقتين.",
+      northCoastList: "مارينا، العلمين الجديدة، مراسي، سيدي عبد الرحمن، هاسيندا، تلال، فوكا باي، ألماظة باي، ماونتن فيو"
     },
     
     // FAQ
@@ -561,23 +582,23 @@ export const translations = {
       title: "الأسئلة الشائعة",
       q1: {
         question: "هل أحتاج إلى توفير مواد أو معدات التنظيف؟",
-        answer: "لا! نحن نحضر جميع المعدات الاحترافية ومواد التنظيف الصديقة للبيئة. لا تحتاج إلى توفير أي شيء."
+        answer: "لا. نحضر معنا كل المعدات ومواد التنظيف."
       },
       q2: {
         question: "هل منتجاتكم آمنة للأطفال والحيوانات الأليفة؟",
-        answer: "بالتأكيد! نستخدم منتجات صديقة للبيئة وغير سامة وآمنة تمامًا للأطفال والحيوانات الأليفة."
+        answer: "نعم. نستخدم منتجات آمنة للأطفال والحيوانات الأليفة."
       },
       q3: {
-        question: "هل أحتاج إلى التواجد في المنزل أثناء التنظيف؟",
-        answer: "ليس بالضرورة. يقوم العديد من العملاء بتوفير الوصول والذهاب في يومهم. نحن مؤمنون بالكامل وفريقنا مفحوص بدقة."
+        question: "هل يجب أن أكون في البيت أثناء التنظيف؟",
+        answer: "لا. كثير من العملاء يفتحون لنا الباب ثم يكملون يومهم."
       },
       q4: {
         question: "ماذا لو لم أكن راضيًا عن التنظيف؟",
-        answer: "نقدم ضمان الرضا 100٪. إذا لم تكن سعيدًا، سنعود ونصلح الأمور دون أي رسوم إضافية."
+        answer: "أخبرنا، ونعيد تنظيف ما لم يعجبك مجاناً."
       },
       q5: {
-        question: "كم من الوقت مقدمًا أحتاج للحجز؟",
-        answer: "نوصي بالحجز قبل 2-3 أيام. تتوفر خدمة نفس اليوم للطوارئ مع رسوم إضافية 25٪."
+        question: "قبل كم يوم أحجز؟",
+        answer: "يومان أو ثلاثة أيام أفضل. ويمكن أن نأتي في نفس اليوم إذا كان هناك فريق متاح، بزيادة 25%."
       }
     },
     
@@ -600,13 +621,22 @@ export const translations = {
     // Footer
     footer: {
       contact: "تواصل معنا",
-      phone: "هاتف/واتساب",
+      phone: "الهاتف",
       email: "البريد الإلكتروني",
-      location: "بيزنس بلس كومبليكس، القاهرة الجديدة، مصر",
-      hours: `ساعات العمل: 9:00 صباحًا - 6:00 مساءً، 7 أيام. بعد ذلك بالاتفاق بزيادة ${LATE_EXTRA}٪`,
+      location: "مجمع بيزنس بلس، القاهرة الجديدة",
+      hours: `كل يوم من 9 صباحاً إلى 6 مساءً`,
+      tagline: "حيث تلتقي الجودة بالضيافة.",
+      ready: "جاهز لبيت نظيف؟",
+      readyText: "اكتب لنا على واتساب ونرد عليك بالسعر والموعد.",
+      website: "الموقع",
+      home: "الصفحة الرئيسية",
+      blog: "المدونة",
+      questions: "أسئلة شائعة",
+      privacy: "الخصوصية",
+      payment: "الدفع: نقداً، بطاقة، تحويل بنكي",
       followUs: "تابعنا",
       paymentMethods: "طرق الدفع",
-      copyright: "© 2024 بست أوف بدز للعناية بالمنزل. جميع الحقوق محفوظة."
+      copyright: "© 2026 Best of Bedz Home Care"
     },
     
     // Common
