@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { APARTMENTS, UPHOLSTERY } from '@/lib/pricing';
+import { APARTMENTS, UPHOLSTERY, catalogUrl } from '@/lib/pricing';
 
 export default function Services() {
   const { t, language } = useLanguage();
@@ -201,6 +201,16 @@ export default function Services() {
             </p>
             {services[activeTab].content}
           </div>
+        </div>
+        <div className="text-center mt-10">
+          <a
+            href={catalogUrl(language)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-primary-green text-white font-bold px-8 py-4 rounded-lg hover:opacity-90 transition-opacity"
+          >
+            {t.services.downloadCatalog}
+          </a>
         </div>
       </div>
     </section>

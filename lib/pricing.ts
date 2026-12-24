@@ -43,6 +43,10 @@ export const money = (n: number) => n.toLocaleString('en-US');
 export const minimumFor = (service: keyof typeof PER_SQM) => PER_SQM[service] * MINIMUM_SQM;
 export { MINIMUM_SQM };
 
+// The catalog is built from this file by home-care-sites/catalog/build.mjs
+export const catalogUrl = (language: string) =>
+  `https://www.bobhomecare.com/catalog/BOB-Home-Care-Service-Catalog-${language === 'ar' ? 'Arabic' : 'English'}.pdf`;
+
 export type AddOns = {
   laundry?: boolean;
   gardenSize?: number;

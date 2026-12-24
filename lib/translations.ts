@@ -45,6 +45,7 @@ export const translations = {
     // Services
     services: {
       title: "Our Services",
+      downloadCatalog: "Download our service catalog",
       serviceApartments: {
         title: "Service Apartments",
         subtitle: "Perfect for Airbnb hosts, holiday home owners",
@@ -335,17 +336,18 @@ export const translations = {
     // Services
     services: {
       title: "خدماتنا",
+      downloadCatalog: "حمّل كتالوج الخدمات والأسعار",
       serviceApartments: {
         title: "خدمة الشقق المفروشة",
         subtitle: "مثالية لأصحاب الشقق على Airbnb والمنازل السياحية",
         bedrooms: "غرف النوم",
         basePrice: "السعر الأساسي",
-        laundry: "+ غسيل الملابس",
+        laundry: "+ غسيل المفروشات",
         garden: "+ حديقة/شرفة",
         gardenPrice: `من ${gardenFrom} إلى ${gardenTo} جنيه حسب مساحة الشقة والحديقة`,
         hospitalityItems: "مستلزمات الضيافة",
         priceOnRequest: "السعر عند الطلب",
-        upholsteryAddons: "إضافات تنظيف الأثاث",
+        upholsteryAddons: "إضافة تنظيف الكنب والمراتب",
         studio: "استوديو/غرفة واحدة"
       },
       deepCleaning: {
@@ -356,7 +358,7 @@ export const translations = {
         includesSteam: "يشمل التعقيم بالبخار",
         kitchenAddon: "تنظيف عميق للمطبخ (إزالة الدهون الثقيلة)",
         kitchenPrice: `+${money(KITCHEN_DEEP_CLEAN)} جنيه`,
-        upholsteryAddons: "إضافات تنظيف الأثاث"
+        upholsteryAddons: "إضافة تنظيف الكنب والمراتب"
       },
       moveInOut: {
         title: "الانتقال للداخل/الخارج",
@@ -370,7 +372,7 @@ export const translations = {
         noAddons: "لا توجد إضافات متاحة"
       },
       upholstery: {
-        title: "تنظيف الأثاث المنجد",
+        title: "تنظيف الكنب والكراسي والمراتب",
         subtitle: "تنظيف احترافي للأثاث",
         minimum: `الحد الأدنى للطلب: ${money(UPHOLSTERY_MINIMUM)} جنيه`,
         noAddons: "لا توجد إضافات متاحة",
