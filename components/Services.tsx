@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { APARTMENTS, KITCHEN_DEEP_CLEAN, MINIMUM_SQM, PER_SQM, UPHOLSTERY, catalogUrl, minimumFor, money } from '@/lib/pricing';
 
@@ -22,11 +22,21 @@ function Prices({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
 export default function Services() {
   const { t, language } = useLanguage();
   const [active, setActive] = useState(0);
+  // A link to #tab-2 opens that price list
+  useEffect(() => {
+    const open = () => {
+      const wanted = /^#tab-([0-4])$/.exec(window.location.hash);
+      if (wanted) setActive(Number(wanted[1]));
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
   const s = t.services;
   const ar = language === 'ar';
   const egp = (n: number) => `${money(n)} ${t.common.egp}`;
   const sqm = (n: number) => (ar ? `${n} متر` : `${n} m²`);
-  const size = ar ? 'مساحة البيت' : 'Home size';
+  const size = ar ? 'المساحة' : 'Size';
   const price = ar ? 'السعر' : 'Price';
   const name = (row: (typeof APARTMENTS)[number]) => (ar ? row.labelAr : row.label);
 
@@ -61,7 +71,7 @@ export default function Services() {
     },
     {
       ...s.moveInOut,
-      head: [ar ? 'حالة البيت' : 'Condition', ar ? 'للمتر' : 'Per m²', ar ? 'أقل طلب' : 'Smallest order'],
+      head: [ar ? 'الحالة' : 'Condition', ar ? 'للمتر' : 'Per m²', ar ? 'أقل طلب' : 'Smallest order'],
       rows: [
         [s.moveInOut.normal, egp(PER_SQM.moveInOut), egp(minimumFor('moveInOut'))],
         [s.moveInOut.heavy, egp(PER_SQM.moveInOutHeavy), egp(minimumFor('moveInOutHeavy'))],

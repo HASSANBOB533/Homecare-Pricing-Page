@@ -7,8 +7,9 @@ import Services from '@/components/Services';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import HowItWorks from '@/components/HowItWorks';
 import SpecialOffers from '@/components/SpecialOffers';
+import WhatWeDo from '@/components/WhatWeDo';
+import OurWork from '@/components/OurWork';
 import Testimonials from '@/components/Testimonials';
-import ServiceAreas from '@/components/ServiceAreas';
 import FAQ from '@/components/FAQ';
 // BookingForm removed - redirecting to book.bobhomecare.com instead
 import Footer from '@/components/Footer';
@@ -28,8 +29,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const ar = (await languageOf(searchParams)) === 'ar';
   const title = ar ? 'احسب سعر التنظيف | BOB Home Care' : 'Work out your cleaning price | BOB Home Care';
   const description = ar
-    ? 'اختر الخدمة ومساحة البيت ويظهر لك السعر فوراً. شقق فندقية وتنظيف عميق وتأجير مفروشات في القاهرة الجديدة والساحل الشمالي.'
-    : 'Choose the service and the size of your home, and the price appears straight away. New Cairo and the North Coast.';
+    ? 'أسعار تنظيف الشقق الفندقية والتنظيف العميق والتنظيف قبل السكن وبعد التشطيب في القاهرة الجديدة والساحل الشمالي. اختر الخدمة والمساحة ويظهر لك السعر فوراً.'
+    : 'Prices for service apartments, deep cleaning, and move-in and move-out cleaning in New Cairo and on the North Coast. Choose the service and the size to see the price.';
   const image = ar ? '/images/share-ar.jpg' : '/images/share-en.jpg';
   return {
     title,
@@ -53,13 +54,14 @@ export default async function Home({ searchParams }: Props) {
       <Header />
       <main>
         <Hero />
+        <WhyChooseUs />
+        <WhatWeDo />
+        <Testimonials />
+        <OurWork />
         <PricingCalculator />
         <Services />
-        <HowItWorks />
-        <WhyChooseUs />
-        <Testimonials />
         <SpecialOffers />
-        <ServiceAreas />
+        <HowItWorks />
         <FAQ />
       </main>
       <Footer />

@@ -6,7 +6,7 @@ export default function SpecialOffers() {
   const { offers } = useLanguage().t;
 
   return (
-    <section>
+    <section className="after">
       <div className="in">
         <h2>{offers.title}</h2>
         <ul className="offers">

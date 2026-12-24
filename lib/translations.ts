@@ -17,30 +17,11 @@ export const translations = {
     // Hero
     hero: {
       headline: "Work out your cleaning price",
-      subheadline: "Choose the service and the size of your home. The price appears straight away.",
+      subheadline: "For service apartments, deep cleaning, and move-in and move-out cleaning, in New Cairo and on the North Coast.",
       bookNow: "Book a visit",
       getFreeQuote: "Get the price",
       facts: ["10+ years of experience", "1,000+ clients", "Every day, 9 AM to 6 PM"],
       whatsappUs: "WhatsApp Us"
-    },
-    
-    // What Makes Us Different
-    different: {
-      title: "What the price includes",
-      weInclude: "With us",
-      budgetCompetitors: "With cheaper cleaners",
-      equipment: "All the equipment",
-      supplies: "All the cleaning products",
-      steam: "Steam cleaning",
-      trained: "A trained team in uniform",
-      guarantee: "If something is not right, we clean it again for free",
-      supervision: "A supervisor checks the work",
-      youProvide: "You provide it",
-      youBuy: "You buy them",
-      notAvailable: "Not available",
-      basicLabor: "Casual workers",
-      noRecourse: "No guarantee",
-      noOversight: "No supervisor"
     },
     
     // Services
@@ -74,11 +55,11 @@ export const translations = {
       },
       deepCleaning: {
         title: "Deep cleaning",
-        subtitle: "Comprehensive cleaning with steam sanitization",
+        subtitle: "For a place that needs more than a normal clean",
         pricePerSqm: `${PER_SQM.deepCleaning} EGP per square meter`,
         minimum: `(Minimum ${money(minimumFor('deepCleaning'))} EGP / ${MINIMUM_SQM} m²)`,
-        includesSteam: "Includes steam sanitization",
-        kitchenAddon: "Kitchen Deep Clean (heavy degreasing)",
+        includesSteam: "Steam cleaning is included",
+        kitchenAddon: "Kitchen deep clean, with heavy grease removal",
         kitchenPrice: `+${money(KITCHEN_DEEP_CLEAN)} EGP`,
         upholsteryAddons: "Upholstery Add-ons"
       },
@@ -95,7 +76,7 @@ export const translations = {
       },
       upholstery: {
         title: "Sofas, chairs and mattresses",
-        subtitle: "Deep cleaning of fabric, at your home",
+        subtitle: "Deep cleaning of fabric, and we come to you",
         minimum: `Minimum order: ${money(UPHOLSTERY_MINIMUM)} EGP`,
         noAddons: "No add-ons available",
         armchair: "Armchair or salon chair",
@@ -117,7 +98,7 @@ export const translations = {
     calculator: {
       title: "Your price",
       selectService: "Service",
-      propertySize: "Size of your home",
+      propertySize: "Apartment size",
       bedrooms: "bedrooms",
       squareMeters: "square meters",
       addOns: "Extras",
@@ -135,7 +116,7 @@ export const translations = {
       withLaundry: "with linen laundry",
       withLinen: "with linen laundry and linen rental",
       getQuote: "Send on WhatsApp",
-      enterSizeInSqm: "Enter size in m²",
+      enterSizeInSqm: "Size in m²",
       enterPropertySize: "Enter property size"
     },
     
@@ -144,7 +125,7 @@ export const translations = {
       title: "How it works",
       step1: {
         title: "Choose the service",
-        description: "And the size of your home."
+        description: "And the size."
       },
       step2: {
         title: "See the price",
@@ -191,7 +172,8 @@ export const translations = {
     
     // Why Choose Us
     whyChooseUs: {
-      title: "Why people choose us",
+      title: "Who we are",
+      text: "BOB Home Care is part of the Best of Bedz hospitality family. We prepare apartments for Airbnb and Booking.com guests every day. We work in New Cairo and on the North Coast, at the same prices.",
       experience: {
         title: "10+ years of experience",
         description: "More than 1,000 clients."
@@ -218,9 +200,29 @@ export const translations = {
       }
     },
     
+    // What we do
+    what: {
+      title: "What we do",
+      apartments: "We clean between guests, make the beds, change the linen and towels, and send you photos after every visit.",
+      deep: "Behind the furniture, inside the cupboards, limescale removed. Steam is included.",
+      move: "After building work, before you move in, and to open or close a summer home.",
+      also: "We also do linen rental, and sofa, chair and mattress cleaning."
+    },
+
+    // Our work
+    work: {
+      title: "Our work",
+      before: "Before",
+      after: "After",
+      kitchen: "A kitchen after a busy day",
+      living: "A living room",
+      chalet: "A chalet after building work",
+      bedroom: "A bedroom"
+    },
+
     // Testimonials
     testimonials: {
-      title: "What clients say",
+      title: "What people say about us",
       testimonial1: {
         name: "Ahmed M.",
         role: "Property Manager, New Cairo",
@@ -303,7 +305,7 @@ export const translations = {
       location: "Business Plus Complex, New Cairo",
       hours: `Every day, 9 AM to 6 PM`,
       tagline: "Where quality meets hospitality.",
-      ready: "Ready for a clean home?",
+      ready: "Have an apartment to get ready?",
       readyText: "Send us a WhatsApp and we reply with the price and the time.",
       website: "Website",
       home: "Home page",
@@ -340,30 +342,11 @@ export const translations = {
     // Hero
     hero: {
       headline: "احسب سعر التنظيف",
-      subheadline: "اختر الخدمة ومساحة البيت، ويظهر لك السعر فوراً.",
+      subheadline: "للشقق الفندقية، والتنظيف العميق، والتنظيف قبل السكن وبعد التشطيب، في القاهرة الجديدة والساحل الشمالي.",
       bookNow: "احجز الآن",
       getFreeQuote: "اعرف السعر",
       facts: ["خبرة أكثر من 10 سنوات", "أكثر من 1,000 عميل", "كل يوم من 9 صباحاً إلى 6 مساءً"],
       whatsappUs: "تواصل عبر واتساب"
-    },
-    
-    // What Makes Us Different
-    different: {
-      title: "ماذا يشمل السعر",
-      weInclude: "معنا",
-      budgetCompetitors: "مع الأرخص",
-      equipment: "كل المعدات",
-      supplies: "كل مواد التنظيف",
-      steam: "التنظيف بالبخار",
-      trained: "فريق مدرّب بزي موحد",
-      guarantee: "إذا لم يعجبك شيء نعيد تنظيفه مجاناً",
-      supervision: "مشرف يراجع العمل",
-      youProvide: "توفرها أنت",
-      youBuy: "تشتريها أنت",
-      notAvailable: "غير متوفر",
-      basicLabor: "عمالة غير ثابتة",
-      noRecourse: "لا يوجد ضمان",
-      noOversight: "لا يوجد إشراف"
     },
     
     // Services
@@ -397,7 +380,7 @@ export const translations = {
       },
       deepCleaning: {
         title: "التنظيف العميق",
-        subtitle: "لبيت يحتاج أكثر من التنظيف العادي",
+        subtitle: "لمكان يحتاج أكثر من التنظيف العادي",
         pricePerSqm: `${PER_SQM.deepCleaning} جنيه للمتر المربع`,
         minimum: `(الحد الأدنى ${money(minimumFor('deepCleaning'))} جنيه / ${MINIMUM_SQM} م²)`,
         includesSteam: "التنظيف بالبخار ضمن السعر",
@@ -406,8 +389,8 @@ export const translations = {
         upholsteryAddons: "إضافة تنظيف الكنب والمراتب"
       },
       moveInOut: {
-        title: "الانتقال والافتتاح والإغلاق",
-        subtitle: "بعد التشطيب، وقبل السكن، ولفتح أو إغلاق بيت المصيف",
+        title: "قبل السكن وبعد التشطيب",
+        subtitle: "بعد أي تشطيب، أو قبل أن تسكن، أو لفتح بيت المصيف وإغلاقه",
         normal: "دهان وإصلاحات بسيطة وغبار خفيف",
         normalPrice: `${PER_SQM.moveInOut} جنيه/م²`,
         normalMin: `(الحد الأدنى ${money(minimumFor('moveInOut'))} جنيه / ${MINIMUM_SQM} م²)`,
@@ -418,7 +401,7 @@ export const translations = {
       },
       upholstery: {
         title: "الكنب والكراسي والمراتب",
-        subtitle: "تنظيف عميق للأقمشة في بيتك",
+        subtitle: "تنظيف عميق للأقمشة، ونأتي إليك",
         minimum: `الحد الأدنى للطلب: ${money(UPHOLSTERY_MINIMUM)} جنيه`,
         noAddons: "لا توجد إضافات متاحة",
         armchair: "كرسي بذراعين أو كرسي صالون",
@@ -440,7 +423,7 @@ export const translations = {
     calculator: {
       title: "سعرك",
       selectService: "الخدمة",
-      propertySize: "مساحة البيت",
+      propertySize: "حجم الشقة",
       bedrooms: "غرف النوم",
       squareMeters: "بالمتر المربع",
       addOns: "الإضافات",
@@ -458,7 +441,7 @@ export const translations = {
       withLaundry: "مع غسيل المفروشات",
       withLinen: "مع غسيل المفروشات وتأجيرها",
       getQuote: "أرسل على واتساب",
-      enterSizeInSqm: "أدخل الحجم بالمتر المربع",
+      enterSizeInSqm: "المساحة بالمتر المربع",
       enterPropertySize: "أدخل حجم العقار"
     },
     
@@ -467,7 +450,7 @@ export const translations = {
       title: "كيف نعمل",
       step1: {
         title: "اختر الخدمة",
-        description: "ومساحة البيت."
+        description: "والمساحة."
       },
       step2: {
         title: "اعرف السعر",
@@ -514,7 +497,8 @@ export const translations = {
     
     // Why Choose Us
     whyChooseUs: {
-      title: "لماذا تختارنا",
+      title: "من نحن",
+      text: "BOB Home Care جزء من عائلة Best of Bedz للضيافة. نجهز الشقق لضيوف Airbnb وBooking.com كل يوم. نعمل في القاهرة الجديدة والساحل الشمالي بنفس الأسعار.",
       experience: {
         title: "خبرة أكثر من 10 سنوات",
         description: "أكثر من 1,000 عميل."
@@ -541,13 +525,33 @@ export const translations = {
       }
     },
     
+    // What we do
+    what: {
+      title: "ماذا نقدم",
+      apartments: "ننظف بين الضيوف، ونرتب الأسرّة، ونغير المفروشات والفوط، ونرسل لك صوراً بعد كل زيارة.",
+      deep: "خلف الأثاث، وداخل الدواليب، وإزالة الترسبات. البخار ضمن السعر.",
+      move: "بعد التشطيب، وقبل السكن، ولفتح شاليه الصيف أو إغلاقه.",
+      also: "ونقدم أيضاً تأجير المفروشات والفوط، وتنظيف الكنب والكراسي والمراتب."
+    },
+
+    // Our work
+    work: {
+      title: "من أعمالنا",
+      before: "قبل",
+      after: "بعد",
+      kitchen: "مطبخ بعد الاستخدام",
+      living: "غرفة معيشة",
+      chalet: "شاليه بعد التشطيب",
+      bedroom: "غرفة نوم"
+    },
+
     // Testimonials
     testimonials: {
-      title: "ماذا يقول عملاؤنا",
+      title: "ماذا يقول الناس عنا",
       testimonial1: {
         name: "أحمد م.",
         role: "مدير عقارات، القاهرة الجديدة",
-        text: "بوب للعناية بالمنزل يدير التنظيف لـ 12 عقارًا لدي لمدة 3 سنوات. اتساقهم واهتمامهم بالتفاصيل لا مثيل له. موصى به بشدة!"
+        text: "فريق BOB Home Care يدير التنظيف لـ 12 عقاراً لدي منذ 3 سنوات. اتساقهم واهتمامهم بالتفاصيل لا مثيل له. أوصي بهم بشدة!"
       },
       testimonial2: {
         name: "منى س.",
@@ -557,12 +561,12 @@ export const translations = {
       testimonial3: {
         name: "خالد وليلى ح.",
         role: "أصحاب فيلا، الشيخ زايد",
-        text: "نستخدم بوب للتنظيف العميق لفيلتنا كل ربع سنة. التنظيف بالبخار والمنتجات الصديقة للبيئة تمنحنا راحة البال مع أطفالنا."
+        text: "نستخدم BOB للتنظيف العميق لفيلتنا كل ربع سنة. التنظيف بالبخار والمنتجات الصديقة للبيئة تمنحنا راحة البال مع أطفالنا."
       },
       testimonial4: {
         name: "عمر ف.",
         role: "مضيف Airbnb، مصر الجديدة",
-        text: "كمضيف Airbnb، سرعة التسليم أمر بالغ الأهمية. خدمة تنظيف الشقق من بوب سريعة وشاملة ودائمًا في الموعد المحدد. ضيوفي يحبون الحالة النظيفة!"
+        text: "كمضيف على Airbnb، سرعة التجهيز بين الضيوف مهمة جداً. تنظيف الشقق من BOB سريع وشامل ودائماً في الموعد. ضيوفي يحبون نظافة المكان!"
       }
     },
     
@@ -626,7 +630,7 @@ export const translations = {
       location: "مجمع بيزنس بلس، القاهرة الجديدة",
       hours: `كل يوم من 9 صباحاً إلى 6 مساءً`,
       tagline: "حيث تلتقي الجودة بالضيافة.",
-      ready: "جاهز لبيت نظيف؟",
+      ready: "عندك شقة تريد تجهيزها؟",
       readyText: "اكتب لنا على واتساب ونرد عليك بالسعر والموعد.",
       website: "الموقع",
       home: "الصفحة الرئيسية",

@@ -1,14 +1,6 @@
 import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
-  },
-};
+// Only our own pictures are resized; no other website can use this service
+const nextConfig: NextConfig = {};
 
 export default nextConfig;

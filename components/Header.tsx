@@ -11,10 +11,11 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { label: t.whyChooseUs.title, href: '#about' },
+    { label: t.what.title, href: '#what' },
     { label: t.nav.pricing, href: '#pricing' },
     { label: t.services.title, href: '#services' },
     { label: t.faq.title, href: '#questions' },
-    { label: t.nav.contact, href: '#contact' },
   ];
 
   return (

@@ -33,9 +33,8 @@ export default function RootLayout({
         <meta name="theme-color" content="#009A56" />
         <meta name="msapplication-TileColor" content="#009A56" />
         
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        {/* The fonts themselves are named in site.css */}
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..800&family=Manrope:wght@400..800&display=swap" />
 
         {/* Google Analytics */}
         {GA_ID && (
@@ -69,7 +68,7 @@ export default function RootLayout({
               '@type': 'LocalBusiness',
               name: 'Best of Bedz Home Care',
               alternateName: 'BOB Home Care',
-              description: 'Home and apartment cleaning in New Cairo and on the North Coast, Egypt',
+              description: 'Service apartment cleaning, deep cleaning, and move-in and move-out cleaning in New Cairo and on the North Coast, Egypt',
               url: 'https://pricing.bobhomecare.com',
               telephone: '+201273518887',
               email: 'cs@bobhomecare.com',

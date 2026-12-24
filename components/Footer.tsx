@@ -20,8 +20,10 @@ export default function Footer() {
   return (
     <footer className="foot" id="contact">
       <div className="in close">
-        <h2>{f.ready}</h2>
-        <p>{f.readyText}</p>
+        <div>
+          <h2>{f.ready}</h2>
+          <p>{f.readyText}</p>
+        </div>
         <a className="btn" href={bookUrl(language)}>{t.nav.bookNow}</a>
       </div>
       <div className="in cols">
