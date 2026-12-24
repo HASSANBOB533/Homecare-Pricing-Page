@@ -9,7 +9,11 @@ export const translations = {
     nav: {
       services: "Services",
       pricing: "Pricing",
-      about: "About",
+      about: "Who we are",
+      work: "Our work",
+      reviews: "Reviews",
+      clean: "How we clean",
+      questions: "Questions",
       contact: "Contact",
       bookNow: "Book a visit"
     },
@@ -19,8 +23,7 @@ export const translations = {
       headline: "Work out your cleaning price",
       subheadline: "For service apartments, deep cleaning, moving in and moving out, in New Cairo and on the North Coast.",
       bookNow: "Book a visit",
-      getFreeQuote: "Get the price",
-      facts: ["10+ years of experience", "1,000+ clients", "Every day, 9 AM to 6 PM"],
+      newHere: "New to us?",
       whatsappUs: "WhatsApp Us"
     },
     
@@ -120,35 +123,6 @@ export const translations = {
       enterPropertySize: "Enter property size"
     },
     
-    // How It Works
-    howItWorks: {
-      title: "How it works",
-      step1: {
-        title: "Choose the service",
-        description: "And the size."
-      },
-      step2: {
-        title: "See the price",
-        description: "It appears straight away."
-      },
-      step3: {
-        title: "Pick a day",
-        description: "On WhatsApp, at a time that suits you."
-      },
-      step4: {
-        title: "Pay your way",
-        description: "Cash, card or bank transfer."
-      },
-      step5: {
-        title: "We clean",
-        description: "We bring all the equipment and products."
-      },
-      step6: {
-        title: "You check",
-        description: "If something is not right, we clean it again for free."
-      }
-    },
-    
     // Special Offers
     offers: {
       title: "Offers and extra charges",
@@ -170,81 +144,6 @@ export const translations = {
       }
     },
     
-    // Why Choose Us
-    whyChooseUs: {
-      title: "Who we are",
-      text: "BOB Home Care is part of the Best of Bedz hospitality family. We prepare apartments for Airbnb and Booking.com guests every day. We work in New Cairo and on the North Coast, at the same prices.",
-      experience: {
-        title: "10+ years of experience",
-        description: "More than 1,000 clients."
-      },
-      trained: {
-        title: "A trained team",
-        description: "The same standards on every visit."
-      },
-      ecoFriendly: {
-        title: "Safe products",
-        description: "Safe for children and pets."
-      },
-      guarantee: {
-        title: "Free second clean",
-        description: "If something is not right, we clean it again for free."
-      },
-      checklists: {
-        title: "A written checklist",
-        description: "70 to 150 tasks, depending on the home."
-      },
-      equipment: {
-        title: "All equipment included",
-        description: "We bring everything."
-      }
-    },
-    
-    // What we do
-    what: {
-      title: "What we do",
-      apartments: "We clean between guests, make the beds, change the linen and towels, and send you photos after every visit.",
-      deep: "Behind the furniture, inside the cupboards, limescale removed. Steam is included.",
-      move: "After building work, before you move in, and to open or close a summer home.",
-      also: "We also do linen rental, and sofa, chair and mattress cleaning."
-    },
-
-    // Our work
-    work: {
-      title: "Our work",
-      before: "Before",
-      after: "After",
-      kitchen: "A kitchen after a busy day",
-      living: "A living room",
-      chalet: "A chalet after building work",
-      bedroom: "A bedroom"
-    },
-
-    // Testimonials
-    testimonials: {
-      title: "What people say about us",
-      testimonial1: {
-        name: "Ahmed M.",
-        role: "Property Manager, New Cairo",
-        text: "BOB Home Care has been managing cleaning for my 12 properties for 3 years. Their consistency and attention to detail is unmatched. Highly recommended!"
-      },
-      testimonial2: {
-        name: "Mona S.",
-        role: "Homeowner, Maadi",
-        text: "I was amazed at the transformation! My apartment looks brand new. The team was professional, courteous, and incredibly thorough."
-      },
-      testimonial3: {
-        name: "Khaled & Laila H.",
-        role: "Villa Owners, Sheikh Zayed",
-        text: "We use BOB for our villa's deep cleaning quarterly. The steam cleaning and eco-friendly products give us peace of mind with our children."
-      },
-      testimonial4: {
-        name: "Omar F.",
-        role: "Airbnb Host, Heliopolis",
-        text: "As an Airbnb host, turnover speed is critical. BOB's service apartment cleaning is fast, thorough, and always on schedule. My guests love the pristine condition!"
-      }
-    },
-    
     // Service Areas
     serviceAreas: {
       title: "Where we work",
@@ -253,32 +152,6 @@ export const translations = {
       northCoast: "North Coast",
       northCoastBadge: "New",
       samePrices: "Prices are the same in both areas.",
-      northCoastList: "Marina, New Alamein, Marassi, Sidi Abdel Rahman, Hacienda, Telal, Fouka Bay, Almaza Bay, Mountain View"
-    },
-    
-    // FAQ
-    faq: {
-      title: "Questions people ask",
-      q1: {
-        question: "Do I need to provide cleaning supplies or equipment?",
-        answer: "No. We bring all the equipment and cleaning products."
-      },
-      q2: {
-        question: "Are your products safe for children and pets?",
-        answer: "Yes. We use products that are safe for children and pets."
-      },
-      q3: {
-        question: "Do I need to be home during the cleaning?",
-        answer: "No. Many clients give us access and get on with their day."
-      },
-      q4: {
-        question: "What if I'm not satisfied with the cleaning?",
-        answer: "Tell us, and we clean what you did not like again, for free."
-      },
-      q5: {
-        question: "How far in advance do I need to book?",
-        answer: "Two or three days is best. We can also come the same day if a team is free, for 25% extra."
-      }
     },
     
     // Booking Form
@@ -309,8 +182,6 @@ export const translations = {
       readyText: "Send us a WhatsApp and we reply with the price and the time.",
       website: "Website",
       home: "Home page",
-      blog: "Blog",
-      questions: "Questions",
       privacy: "Privacy",
       payment: "Payment: cash, card, bank transfer",
       followUs: "Follow Us",
@@ -335,6 +206,10 @@ export const translations = {
       services: "الخدمات",
       pricing: "الأسعار",
       about: "من نحن",
+      work: "أعمالنا",
+      reviews: "آراء العملاء",
+      clean: "كيف ننظف",
+      questions: "أسئلة شائعة",
       contact: "تواصل معنا",
       bookNow: "احجز الآن"
     },
@@ -344,8 +219,7 @@ export const translations = {
       headline: "احسب سعر التنظيف",
       subheadline: "للشقق الفندقية، والتنظيف العميق، والتنظيف قبل السكن وبعد التشطيب، في القاهرة الجديدة والساحل الشمالي.",
       bookNow: "احجز الآن",
-      getFreeQuote: "اعرف السعر",
-      facts: ["خبرة أكثر من 10 سنوات", "أكثر من 1,000 عميل", "كل يوم من 9 صباحاً إلى 6 مساءً"],
+      newHere: "أول مرة معنا؟",
       whatsappUs: "تواصل عبر واتساب"
     },
     
@@ -445,35 +319,6 @@ export const translations = {
       enterPropertySize: "أدخل حجم العقار"
     },
     
-    // How It Works
-    howItWorks: {
-      title: "كيف نعمل",
-      step1: {
-        title: "اختر الخدمة",
-        description: "والمساحة."
-      },
-      step2: {
-        title: "اعرف السعر",
-        description: "يظهر لك فوراً."
-      },
-      step3: {
-        title: "اختر اليوم",
-        description: "على واتساب، في الوقت الذي يناسبك."
-      },
-      step4: {
-        title: "ادفع كما تحب",
-        description: "نقداً أو بالبطاقة أو بتحويل بنكي."
-      },
-      step5: {
-        title: "نحن ننظف",
-        description: "ونحضر كل المعدات والمواد معنا."
-      },
-      step6: {
-        title: "راجع بنفسك",
-        description: "إذا لم يعجبك شيء نعيد تنظيفه مجاناً."
-      }
-    },
-    
     // Special Offers
     offers: {
       title: "العروض والرسوم الإضافية",
@@ -495,81 +340,6 @@ export const translations = {
       }
     },
     
-    // Why Choose Us
-    whyChooseUs: {
-      title: "من نحن",
-      text: "BOB Home Care جزء من عائلة Best of Bedz للضيافة. نجهز الشقق لضيوف Airbnb وBooking.com كل يوم. نعمل في القاهرة الجديدة والساحل الشمالي بنفس الأسعار.",
-      experience: {
-        title: "خبرة أكثر من 10 سنوات",
-        description: "أكثر من 1,000 عميل."
-      },
-      trained: {
-        title: "فريق مدرّب",
-        description: "نفس المستوى في كل زيارة."
-      },
-      ecoFriendly: {
-        title: "منتجات آمنة",
-        description: "آمنة للأطفال والحيوانات الأليفة."
-      },
-      guarantee: {
-        title: "إعادة تنظيف مجانية",
-        description: "إذا لم يعجبك شيء نعيد تنظيفه مجاناً."
-      },
-      checklists: {
-        title: "قائمة مهام مكتوبة",
-        description: "من 70 إلى 150 مهمة حسب البيت."
-      },
-      equipment: {
-        title: "كل المعدات ضمن السعر",
-        description: "نحضر كل شيء معنا."
-      }
-    },
-    
-    // What we do
-    what: {
-      title: "ماذا نقدم",
-      apartments: "ننظف بين الضيوف، ونرتب الأسرّة، ونغير المفروشات والفوط، ونرسل لك صوراً بعد كل زيارة.",
-      deep: "خلف الأثاث، وداخل الدواليب، وإزالة الترسبات. البخار ضمن السعر.",
-      move: "بعد التشطيب، وقبل السكن، ولفتح شاليه الصيف أو إغلاقه.",
-      also: "ونقدم أيضاً تأجير المفروشات والفوط، وتنظيف الكنب والكراسي والمراتب."
-    },
-
-    // Our work
-    work: {
-      title: "من أعمالنا",
-      before: "قبل",
-      after: "بعد",
-      kitchen: "مطبخ بعد الاستخدام",
-      living: "غرفة معيشة",
-      chalet: "شاليه بعد التشطيب",
-      bedroom: "غرفة نوم"
-    },
-
-    // Testimonials
-    testimonials: {
-      title: "ماذا يقول الناس عنا",
-      testimonial1: {
-        name: "أحمد م.",
-        role: "مدير عقارات، القاهرة الجديدة",
-        text: "فريق BOB Home Care يدير التنظيف لـ 12 عقاراً لدي منذ 3 سنوات. اتساقهم واهتمامهم بالتفاصيل لا مثيل له. أوصي بهم بشدة!"
-      },
-      testimonial2: {
-        name: "منى س.",
-        role: "صاحبة منزل، المعادي",
-        text: "لقد اندهشت من التحول! شقتي تبدو كأنها جديدة. كان الفريق محترفًا ومهذبًا ودقيقًا بشكل لا يصدق."
-      },
-      testimonial3: {
-        name: "خالد وليلى ح.",
-        role: "أصحاب فيلا، الشيخ زايد",
-        text: "نستخدم BOB للتنظيف العميق لفيلتنا كل ربع سنة. التنظيف بالبخار والمنتجات الصديقة للبيئة تمنحنا راحة البال مع أطفالنا."
-      },
-      testimonial4: {
-        name: "عمر ف.",
-        role: "مضيف Airbnb، مصر الجديدة",
-        text: "كمضيف على Airbnb، سرعة التجهيز بين الضيوف مهمة جداً. تنظيف الشقق من BOB سريع وشامل ودائماً في الموعد. ضيوفي يحبون نظافة المكان!"
-      }
-    },
-    
     // Service Areas
     serviceAreas: {
       title: "أين نعمل",
@@ -578,32 +348,6 @@ export const translations = {
       northCoast: "الساحل الشمالي",
       northCoastBadge: "جديد",
       samePrices: "الأسعار واحدة في المنطقتين.",
-      northCoastList: "مارينا، العلمين الجديدة، مراسي، سيدي عبد الرحمن، هاسيندا، تلال، فوكا باي، ألماظة باي، ماونتن فيو"
-    },
-    
-    // FAQ
-    faq: {
-      title: "الأسئلة الشائعة",
-      q1: {
-        question: "هل أحتاج إلى توفير مواد أو معدات التنظيف؟",
-        answer: "لا. نحضر معنا كل المعدات ومواد التنظيف."
-      },
-      q2: {
-        question: "هل منتجاتكم آمنة للأطفال والحيوانات الأليفة؟",
-        answer: "نعم. نستخدم منتجات آمنة للأطفال والحيوانات الأليفة."
-      },
-      q3: {
-        question: "هل يجب أن أكون في البيت أثناء التنظيف؟",
-        answer: "لا. كثير من العملاء يفتحون لنا الباب ثم يكملون يومهم."
-      },
-      q4: {
-        question: "ماذا لو لم أكن راضيًا عن التنظيف؟",
-        answer: "أخبرنا، ونعيد تنظيف ما لم يعجبك مجاناً."
-      },
-      q5: {
-        question: "قبل كم يوم أحجز؟",
-        answer: "يومان أو ثلاثة أيام أفضل. ويمكن أن نأتي في نفس اليوم إذا كان هناك فريق متاح، بزيادة 25%."
-      }
     },
     
     // Booking Form
@@ -634,8 +378,6 @@ export const translations = {
       readyText: "اكتب لنا على واتساب ونرد عليك بالسعر والموعد.",
       website: "الموقع",
       home: "الصفحة الرئيسية",
-      blog: "المدونة",
-      questions: "أسئلة شائعة",
       privacy: "الخصوصية",
       payment: "الدفع: نقداً، بطاقة، تحويل بنكي",
       followUs: "تابعنا",

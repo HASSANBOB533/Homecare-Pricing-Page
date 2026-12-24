@@ -4,13 +4,7 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import PricingCalculator from '@/components/PricingCalculator';
 import Services from '@/components/Services';
-import WhyChooseUs from '@/components/WhyChooseUs';
-import HowItWorks from '@/components/HowItWorks';
 import SpecialOffers from '@/components/SpecialOffers';
-import WhatWeDo from '@/components/WhatWeDo';
-import OurWork from '@/components/OurWork';
-import Testimonials from '@/components/Testimonials';
-import FAQ from '@/components/FAQ';
 // BookingForm removed - redirecting to book.bobhomecare.com instead
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
@@ -57,15 +51,9 @@ export default async function Home({ searchParams }: Props) {
       <Header />
       <main>
         <Hero />
-        <WhyChooseUs />
-        <WhatWeDo />
-        <Testimonials />
-        <OurWork />
         <PricingCalculator />
         <Services />
         <SpecialOffers />
-        <HowItWorks />
-        <FAQ />
       </main>
       <Footer />
       <WhatsAppButton />

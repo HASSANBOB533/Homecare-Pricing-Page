@@ -1,7 +1,7 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
-import { bookUrl, catalogUrl } from '@/lib/pricing';
+import { bookUrl, catalogUrl, siteUrl } from '@/lib/pricing';
 import Icon from './Icon';
 import Logo from './Logo';
 
@@ -15,7 +15,7 @@ const SOCIAL = [
 export default function Footer() {
   const { t, language } = useLanguage();
   const f = t.footer;
-  const site = `https://www.bobhomecare.com/${language === 'en' ? 'en/' : ''}`;
+  const site = siteUrl(language);
 
   return (
     <footer className="foot" id="contact">
@@ -48,15 +48,16 @@ export default function Footer() {
           <h3>{f.website}</h3>
           <ul>
             <li><a href={site}>{f.home}</a></li>
-            <li><a href={`${site}blog.html`}>{f.blog}</a></li>
-            <li><a href={`${site}faq.html`}>{f.questions}</a></li>
+            <li><a href={`${site}reviews.html`}>{t.nav.reviews}</a></li>
+            <li><a href={`${site}how-we-clean.html`}>{t.nav.clean}</a></li>
+            <li><a href={`${site}faq.html`}>{t.nav.questions}</a></li>
             <li><a href={catalogUrl(language)}>{t.services.downloadCatalog}</a></li>
           </ul>
         </div>
         <div>
           <h3>{t.serviceAreas.title}</h3>
           <p>{t.serviceAreas.cairo}</p>
-          <p>{t.serviceAreas.northCoast}: {t.serviceAreas.northCoastList}</p>
+          <p><a href={`${site}sahel-cleaning.html`}>{t.serviceAreas.northCoast}</a></p>
           <p>{f.payment}</p>
         </div>
       </div>
