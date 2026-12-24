@@ -50,6 +50,7 @@ export default function Footer() {
             <li><a href={site}>{f.home}</a></li>
             <li><a href={`${site}reviews.html`}>{t.nav.reviews}</a></li>
             <li><a href={`${site}how-we-clean.html`}>{t.nav.clean}</a></li>
+            <li><a href={`${site}shop.html`}>{t.nav.shop}</a></li>
             <li><a href={`${site}faq.html`}>{t.nav.questions}</a></li>
             <li><a href={catalogUrl(language)}>{t.services.downloadCatalog}</a></li>
           </ul>

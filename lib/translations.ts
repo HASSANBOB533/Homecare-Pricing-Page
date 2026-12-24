@@ -14,6 +14,8 @@ export const translations = {
       reviews: "Reviews",
       clean: "How we clean",
       questions: "Questions",
+      shop: "Our shop",
+      login: "Log in",
       contact: "Contact",
       bookNow: "Book a visit"
     },
@@ -210,6 +212,8 @@ export const translations = {
       reviews: "آراء العملاء",
       clean: "كيف ننظف",
       questions: "أسئلة شائعة",
+      shop: "متجرنا",
+      login: "دخول",
       contact: "تواصل معنا",
       bookNow: "احجز الآن"
     },
