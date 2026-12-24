@@ -1,7 +1,7 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
-import { catalogUrl } from '@/lib/pricing';
+import { bookUrl, catalogUrl } from '@/lib/pricing';
 import Icon from './Icon';
 import Logo from './Logo';
 
@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="in close">
         <h2>{f.ready}</h2>
         <p>{f.readyText}</p>
-        <a className="btn" href="https://book.bobhomecare.com">{t.nav.bookNow}</a>
+        <a className="btn" href={bookUrl(language)}>{t.nav.bookNow}</a>
       </div>
       <div className="in cols">
         <div>

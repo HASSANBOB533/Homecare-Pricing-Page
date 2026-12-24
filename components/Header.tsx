@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { bookUrl } from '@/lib/pricing';
 import LanguageToggle from './LanguageToggle';
 import Logo from './Logo';
 
@@ -24,7 +25,7 @@ export default function Header() {
           {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>
         <LanguageToggle />
-        <a className="btn small" href="https://book.bobhomecare.com">{t.nav.bookNow}</a>
+        <a className="btn small" href={bookUrl(language)}>{t.nav.bookNow}</a>
         <button
           type="button"
           className="burger"

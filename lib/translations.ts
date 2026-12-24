@@ -173,11 +173,11 @@ export const translations = {
       title: "Offers and extra charges",
       propertyManager: {
         title: "Property managers",
-        description: "5% to 10% off if you manage 5 properties or more."
+        description: "5% off for 5 to 10 properties, 10% off for 11 or more."
       },
       referral: {
         title: "Bring a friend",
-        description: "You and your friend each get 10% off."
+        description: "You and your friend each get 10% off the next service, up to 500 EGP each."
       },
       emergency: {
         title: "Same day",
@@ -496,11 +496,11 @@ export const translations = {
       title: "العروض والرسوم الإضافية",
       propertyManager: {
         title: "مديرو العقارات",
-        description: "خصم من 5% إلى 10% لمن يدير 5 عقارات أو أكثر."
+        description: "خصم 5% من 5 إلى 10 وحدات، و10% من 11 وحدة فأكثر."
       },
       referral: {
         title: "رشّحنا لصديق",
-        description: "خصم 10% لك و10% لصديقك."
+        description: "خصم 10% لك و10% لصديقك على الخدمة التالية، بحد أقصى 500 جنيه لكل شخص."
       },
       emergency: {
         title: "في نفس اليوم",

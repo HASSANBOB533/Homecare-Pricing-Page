@@ -53,6 +53,8 @@ export { MINIMUM_SQM };
 export const catalogUrl = (language: string) =>
   `https://www.bobhomecare.com/catalog/BOB-Home-Care-Service-Catalog-${language === 'ar' ? 'Arabic' : 'English'}.pdf`;
 
+export const bookUrl = (language: string) => `https://book.bobhomecare.com/${language === 'en' ? '?lang=en' : ''}`;
+
 export type AddOns = {
   laundry?: boolean;
   linenRental?: boolean;

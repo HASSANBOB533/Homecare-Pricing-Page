@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
+import { bookUrl } from '@/lib/pricing';
 
 export default function Hero() {
   const { t, language } = useLanguage();
@@ -14,7 +15,7 @@ export default function Hero() {
           <p>{t.hero.subheadline}</p>
           <div className="acts">
             <a className="btn" href="#pricing">{t.hero.getFreeQuote}</a>
-            <a className="btn ghost" href="https://book.bobhomecare.com">{t.hero.bookNow}</a>
+            <a className="btn ghost" href={bookUrl(language)}>{t.hero.bookNow}</a>
           </div>
           <ul className="facts">{t.hero.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
         </div>
