@@ -52,8 +52,8 @@ export default function Services() {
     },
     {
       ...s.linenRental,
-      head: [s.serviceApartments.bedrooms, s.linenRental.perChange, s.linenRental.perMonth],
-      rows: APARTMENTS.map((row) => [name(row), ...[row.rental, row.rentalMonth].map((n) => (n ? egp(n) : s.linenRental.onRequest))]),
+      head: [s.serviceApartments.bedrooms, s.linenRental.perChange],
+      rows: APARTMENTS.map((row) => [name(row), row.rental ? egp(row.rental) : s.linenRental.onRequest]),
       notes: [
         `${s.linenRental.onTop} ${s.linenRental.includes} ${s.linenRental.notIncluded}`,
         `${s.linenRental.depositTitle}. ${s.linenRental.deposit}`,

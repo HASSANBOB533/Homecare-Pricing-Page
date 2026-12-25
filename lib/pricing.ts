@@ -1,7 +1,7 @@
 // The only place to change prices and areas. Everything on the page reads from here.
 // Source: BOB Home Care price list 2.0 (Dec 2025) with the founder's changes:
 // deep cleaning 40 EGP a square metre (17 Dec 2026), periodical cleaning dropped (18 Dec 2026),
-// areas New Cairo and Sahel only (24 Dec 2026).
+// areas New Cairo and Sahel only (24 Dec 2026), linen rental by the change only, 200 to 500 EGP (25 Dec 2026).
 
 export const SERVICE_AREAS = [
   { en: 'New Cairo', ar: 'القاهرة الجديدة' },
@@ -9,14 +9,14 @@ export const SERVICE_AREAS = [
 ];
 
 // garden: [up to 100 square metres, more than 100 square metres]
-// rental: linen rental for one change, on top of the laundry; rentalMonth: the same for a month; 0 = price on request
+// rental: linen rental for one change, on top of the laundry; 0 = price on request
 export const APARTMENTS = [
-  { key: 'studio-1br', label: 'Studio or 1 bedroom', labelAr: 'استوديو أو غرفة نوم', bedroomCount: 1, price: 1500, laundry: 400, garden: [200, 300], rental: 150, rentalMonth: 1000 },
-  { key: '2br', label: '2 bedrooms', labelAr: 'غرفتا نوم', bedroomCount: 2, price: 2000, laundry: 600, garden: [300, 450], rental: 250, rentalMonth: 2000 },
-  { key: '3br', label: '3 bedrooms', labelAr: '3 غرف نوم', bedroomCount: 3, price: 2500, laundry: 800, garden: [400, 600], rental: 350, rentalMonth: 2800 },
-  { key: '4br', label: '4 bedrooms', labelAr: '4 غرف نوم', bedroomCount: 4, price: 3000, laundry: 1000, garden: [500, 750], rental: 450, rentalMonth: 3600 },
-  { key: '5br', label: '5 bedrooms', labelAr: '5 غرف نوم', bedroomCount: 5, price: 4000, laundry: 1200, garden: [700, 1050], rental: 0, rentalMonth: 0 },
-  { key: '6br', label: '6 bedrooms', labelAr: '6 غرف نوم', bedroomCount: 6, price: 5000, laundry: 1500, garden: [800, 1200], rental: 0, rentalMonth: 0 },
+  { key: 'studio-1br', label: 'Studio or 1 bedroom', labelAr: 'استوديو أو غرفة نوم', bedroomCount: 1, price: 1500, laundry: 400, garden: [200, 300], rental: 200 },
+  { key: '2br', label: '2 bedrooms', labelAr: 'غرفتا نوم', bedroomCount: 2, price: 2000, laundry: 600, garden: [300, 450], rental: 300 },
+  { key: '3br', label: '3 bedrooms', labelAr: '3 غرف نوم', bedroomCount: 3, price: 2500, laundry: 800, garden: [400, 600], rental: 400 },
+  { key: '4br', label: '4 bedrooms', labelAr: '4 غرف نوم', bedroomCount: 4, price: 3000, laundry: 1000, garden: [500, 750], rental: 500 },
+  { key: '5br', label: '5 bedrooms', labelAr: '5 غرف نوم', bedroomCount: 5, price: 4000, laundry: 1200, garden: [700, 1050], rental: 0 },
+  { key: '6br', label: '6 bedrooms', labelAr: '6 غرف نوم', bedroomCount: 6, price: 5000, laundry: 1500, garden: [800, 1200], rental: 0 },
 ];
 
 const MINIMUM_SQM = 50;
